@@ -41,10 +41,16 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 /* ตัวพิมพ์ใหญ่ของ Srisakdi อ่านยาก M คล้าย N ภาษาอังกฤษจึงใช้ตัวเล็กทั้งหมด */
 :lang(en) :is(.name, .wp-block-site-title) { text-transform: lowercase; }
 .site-head .wp-block-navigation { flex: 1; }
-.site-head .wp-block-navigation__container { gap: clamp(16px, 2.4vw, 34px); width: 100%; }
+.site-head .wp-block-navigation__container { --gap: clamp(14px, 2.4vw, 34px); gap: var(--gap); width: 100%; }
 .site-head .wp-block-navigation a:hover { text-decoration: underline; }
 .site-head :is(.is-language, .is-contact) { margin-left: auto; }
 .site-head .is-language + .is-contact { margin-left: 0; }
+
+/* ปุ่มภาษา: สองลิงก์ชิดกันเป็นเม็ดยาเดียว ภาษาที่ใช้อยู่เป็นช่องทึบ */
+.site-head .is-language { --fill: var(--deep); --on-fill: #fff; border: 2px solid var(--fill); border-right: 0; border-radius: 99px 0 0 99px; font-size: 15px; }
+.site-head .is-language + .is-language { margin-left: calc(var(--gap) * -1); border: 2px solid var(--fill); border-left: 0; border-radius: 0 99px 99px 0; }
+.site-head .is-language a { min-width: 46px; padding: 6px 12px; border-radius: 99px; text-align: center; justify-content: center; }
+.site-head .is-language.is-current a { margin: -2px; padding: 8px 14px; color: var(--on-fill); background: var(--fill); }
 .home .site-head { position: absolute; inset: 0 0 auto; }
 .home .site-head .wp-block-site-title { display: none; }
 .admin-bar.home .site-head { top: var(--wp-admin--admin-bar--height, 0); }
@@ -56,14 +62,24 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 @media (max-width: 760px) {
 	.site-head { gap: 16px; font-size: 15px; }
 }
+/* เมนูเต็มบนจอแคบ: ชื่อไร่อยู่บรรทัดบน เมนูอังกฤษยาวกว่าไทยจะได้ไม่ล้น */
+@media (min-width: 600px) and (max-width: 920px) {
+	.site-head { flex-wrap: wrap; gap: 8px; }
+	.site-head .wp-block-navigation { flex-basis: 100%; }
+}
 
 /* เมนูมือถือ */
 .site-head .wp-block-navigation__responsive-container-open { margin-left: auto; padding: 10px; margin-block: -10px; margin-right: -10px; }
 .site-head .is-menu-open.is-menu-open:not(.disable-default-overlay) { padding: 24px var(--pad); }
-.site-head .is-menu-open .wp-block-navigation__container { gap: 20px; }
+.site-head .is-menu-open .wp-block-navigation__container { --gap: 20px; gap: var(--gap) !important; flex-flow: row wrap !important; align-items: center !important; }
+.site-head .is-menu-open .wp-block-navigation-item:not(.is-language) { flex-basis: 100%; }
 .site-head .is-menu-open .wp-block-navigation__responsive-container-content { align-items: flex-start; }
 .site-head .is-menu-open .wp-block-navigation-item { font-size: 27px; font-weight: 600; }
-.site-head .is-menu-open :is(.is-language, .is-contact) { margin-left: 0; }
+.site-head .is-menu-open .is-contact { margin-left: 0; }
+.site-head .is-menu-open .is-language { --fill: var(--mist); --on-fill: var(--deep); font-size: 19px; }
+.site-head .is-menu-open .is-language:not(.is-language + .is-language) { margin-left: 0; }
+.site-head .is-menu-open .is-language.is-language a { min-width: 64px; padding: 8px 18px; }
+.site-head .is-menu-open .is-language.is-current a { padding: 10px 20px; }
 .site-head .wp-block-navigation__responsive-container-close { padding: 10px; margin: -10px; }
 
 /* หน้าเนื้อหาทั่วไป */

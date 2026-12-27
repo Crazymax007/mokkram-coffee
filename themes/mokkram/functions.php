@@ -25,20 +25,21 @@ function mokkram_page_url( string $slug ): string {
 	return $page && 'publish' === $page->post_status ? get_permalink( $page ) : home_url( '/' );
 }
 
-// ลิงก์สลับภาษาในเมนู พาไปหน้าเดียวกันในอีกภาษา ถ้าไม่ได้ใช้ Polylang จะไม่แสดง
+// ปุ่มสลับภาษา TH | EN ในเมนู พาไปหน้าเดียวกันในอีกภาษา ถ้าไม่ได้ใช้ Polylang จะไม่แสดง
 function mokkram_language_links(): string {
 	if ( ! function_exists( 'pll_the_languages' ) ) {
 		return '';
 	}
 	$links = '';
-	foreach ( pll_the_languages( array( 'raw' => 1, 'hide_current' => 1 ) ) ?: array() as $language ) {
+	foreach ( pll_the_languages( array( 'raw' => 1 ) ) ?: array() as $language ) {
 		$links .= get_comment_delimited_block_content(
 			'navigation-link',
 			array(
-				'label'     => sprintf( '<span lang="%s">%s</span>', esc_attr( $language['locale'] ), esc_html( $language['name'] ) ),
+				'label'     => sprintf( '<span lang="%s">%s</span>', esc_attr( $language['locale'] ), esc_html( strtoupper( $language['slug'] ) ) ),
+				'title'     => $language['name'],
 				'url'       => esc_url( $language['url'] ),
 				'kind'      => 'custom',
-				'className' => 'is-language',
+				'className' => $language['current_lang'] ? 'is-language is-current' : 'is-language',
 			),
 			''
 		);
@@ -102,6 +103,20 @@ add_action(
 		}
 	},
 	1
+);
+
+// บอกโปรแกรมอ่านหน้าจอว่ากำลังใช้ภาษาไหนอยู่
+add_filter(
+	'render_block_core/navigation-link',
+	function ( string $html, array $block ): string {
+		$tags = new WP_HTML_Tag_Processor( $html );
+		if ( 'is-language is-current' === ( $block['attrs']['className'] ?? '' ) && $tags->next_tag( 'a' ) ) {
+			$tags->set_attribute( 'aria-current', 'true' );
+		}
+		return $tags->get_updated_html();
+	},
+	10,
+	2
 );
 
 // ลิงก์ที่พาไปจุดอื่นในหน้าเดิมไม่ได้โหลดหน้าใหม่ จึงต้องสั่งปิดเมนูมือถือเอง
