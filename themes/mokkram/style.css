@@ -68,6 +68,47 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 .prose .wp-block-post-date { font-size: 14px; }
 .prose .wp-block-post-template { list-style: none; margin: 0; padding: 0; }
 
+/* ผลผลิตและบริการ: หน้ารวม */
+.catalog { padding: 5vh var(--pad) 12vh; }
+.catalog > h1 { margin: 0 0 18px; font-size: clamp(30px, 3.6vw, 54px); }
+.catalog-filter, .catalog-filter ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.catalog-filter { margin-bottom: 34px; }
+.catalog-filter ul { display: contents; }
+.catalog-filter p { margin: 0; }
+.catalog-filter a { display: block; padding: 6px 18px; border-radius: 99px; font-weight: 600; text-decoration: none; background: #14224a14; transition: background .25s; }
+.catalog-filter a:hover { background: #14224a2b; }
+.post-type-archive .catalog-all a, .catalog-filter .current-cat > a { color: #fff; background: var(--deep); }
+.catalog-list .wp-block-post-template { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 24px; margin: 0; padding: 0; list-style: none; }
+.catalog-list .wp-block-post { position: relative; }
+.catalog-list .wp-block-post-featured-image { margin: 0 0 16px; aspect-ratio: 3 / 2; overflow: clip; border-radius: var(--radius); }
+.catalog-list .wp-block-post-featured-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s; }
+.catalog-list .wp-block-post:hover img { transform: scale(1.04); }
+.catalog-list h2 { margin: 2px 0 6px; font-size: 25px; }
+.catalog-list h2 a { text-decoration: none; }
+.catalog-list h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.catalog-list h2 a:focus-visible { outline: 0; }
+.catalog-list h2 a:focus-visible::after { outline: 3px solid var(--cherry); outline-offset: 6px; }
+.catalog-list .wp-block-post-excerpt p { max-width: 34em; margin: 0; }
+.catalog-list .wp-block-query-pagination { margin-top: 48px; }
+.wp-block-post-terms { font-size: 14px; }
+.wp-block-post-terms a { text-decoration: none; }
+
+/* จำนวนคี่: ให้รายการแรกกว้างเต็มแถว จะได้ไม่มีรายการสุดท้ายห้อยเดี่ยว */
+@media (min-width: 761px) {
+	.catalog-list .wp-block-post:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+	.catalog-list .wp-block-post:first-child:nth-last-child(odd) .wp-block-post-featured-image { aspect-ratio: 5 / 2; }
+}
+
+/* ผลผลิตและบริการ: รายละเอียด */
+.product { display: grid; grid-template-columns: 1.15fr 1fr; gap: 5vw; align-items: start; padding: 4vh var(--pad) 12vh; }
+.product > .wp-block-post-featured-image { position: sticky; top: 24px; margin: 0; }
+.product > .wp-block-post-featured-image img { width: 100%; height: min(74vh, 720px); object-fit: cover; border-radius: var(--radius); }
+.product-text:only-child { grid-column: 1 / -1; max-width: 720px; }
+.product h1 { margin: 4px 0 18px; font-size: clamp(30px, 3.2vw, 48px); }
+.product .wp-block-table td { padding: 10px 0; border: 0; border-top: 1px solid #14224a2e; vertical-align: top; }
+.product .wp-block-table td:first-child { width: 9em; font-weight: 600; }
+.product .wp-block-buttons { gap: 12px; margin-top: 28px; }
+
 /* ท้ายเว็บ: ภูเขาลูกเดิมตอนค่ำ */
 .end.wp-block-cover { position: relative; z-index: 4; display: block; min-height: 0; overflow: clip; padding: 12vh var(--pad) 26px; color: #fff; background: var(--deep); }
 .home .end.wp-block-cover { padding-top: 44vh; }
@@ -89,6 +130,9 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 
 @media (max-width: 760px) {
 	.home .site-head { padding-top: 18px; }
+	.catalog-list .wp-block-post-template, .product { grid-template-columns: 1fr; }
+	.product > .wp-block-post-featured-image { position: static; }
+	.product > .wp-block-post-featured-image img { height: auto; aspect-ratio: 4 / 3; }
 	.end-columns { grid-template-columns: 1fr; gap: 34px; }
 	.end .name { font-size: 18vw; }
 }

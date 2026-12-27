@@ -11,7 +11,7 @@
 <!-- wp:navigation {"overlayBackgroundColor":"deep","overlayTextColor":"mist","ariaLabel":"<?php esc_html_e( 'เมนูหลัก', 'mokkram' ); ?>"} -->
 <!-- wp:navigation-link {"label":"<?php esc_html_e( 'เกี่ยวกับเรา', 'mokkram' ); ?>","url":"<?php echo esc_url( home_url( '/' ) ); ?>#about","kind":"custom"} /-->
 
-<!-- wp:navigation-link {"label":"<?php esc_html_e( 'กาแฟและบริการ', 'mokkram' ); ?>","url":"<?php echo esc_url( home_url( '/' ) ); ?>#coffee","kind":"custom"} /-->
+<!-- wp:navigation-link {"label":"<?php esc_html_e( 'กาแฟและบริการ', 'mokkram' ); ?>","url":"<?php echo esc_url( mokkram_products_url() ); ?>","kind":"custom"} /-->
 
 <!-- wp:navigation-link {"label":"<?php esc_html_e( 'การผลิต', 'mokkram' ); ?>","url":"<?php echo esc_url( home_url( '/' ) ); ?>#process","kind":"custom"} /-->
 

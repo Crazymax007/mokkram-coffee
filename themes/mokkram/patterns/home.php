@@ -198,6 +198,10 @@
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#contact">สอบถามเพื่อสั่งซื้อ</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( mokkram_products_url() ); ?>">ดูกาแฟและบริการทั้งหมด</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 

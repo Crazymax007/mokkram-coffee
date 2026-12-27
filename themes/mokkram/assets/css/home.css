@@ -49,6 +49,7 @@
 .pick { --ink: var(--deep); --on: #fff; isolation: isolate; overflow: clip; padding: 12vh var(--pad); color: var(--ink); background: #bdcfe5; transition: color .5s; }
 .roasts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 22px 0 20px; }
 .pick .wp-element-button:hover { background: var(--ink); color: var(--on); }
+.pick .wp-block-buttons { gap: 10px; }
 .b2b { margin-top: 28px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
 
 /* มาตรฐาน: ป้ายผ้าเย็บแบบเดียวกับลายบนถุง */

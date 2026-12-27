@@ -10,6 +10,11 @@ function mokkram_version( string $file ): string {
 	return (string) filemtime( get_theme_file_path( $file ) );
 }
 
+// ลิงก์หน้ารวมผลผลิตและบริการ ถ้าปิดปลั๊กอินอยู่ให้ไปส่วนกาแฟในหน้าแรกแทน
+function mokkram_products_url(): string {
+	return get_post_type_archive_link( 'mokkram_product' ) ?: home_url( '/#coffee' );
+}
+
 add_action(
 	'after_setup_theme',
 	function () {
