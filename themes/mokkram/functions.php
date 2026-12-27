@@ -16,9 +16,34 @@ function mokkram_products_url(): string {
 }
 
 // ลิงก์ไปหน้าตามชื่อในที่อยู่เว็บ ถ้าหน้านั้นถูกลบให้กลับหน้าแรก
+// มีฉบับแปลในภาษาที่กำลังเปิดอยู่ก็ไปฉบับนั้น
 function mokkram_page_url( string $slug ): string {
 	$page = get_page_by_path( $slug );
+	if ( $page && function_exists( 'pll_get_post' ) ) {
+		$page = get_post( pll_get_post( $page->ID ) ?: $page->ID );
+	}
 	return $page && 'publish' === $page->post_status ? get_permalink( $page ) : home_url( '/' );
+}
+
+// ลิงก์สลับภาษาในเมนู พาไปหน้าเดียวกันในอีกภาษา ถ้าไม่ได้ใช้ Polylang จะไม่แสดง
+function mokkram_language_links(): string {
+	if ( ! function_exists( 'pll_the_languages' ) ) {
+		return '';
+	}
+	$links = '';
+	foreach ( pll_the_languages( array( 'raw' => 1, 'hide_current' => 1 ) ) ?: array() as $language ) {
+		$links .= get_comment_delimited_block_content(
+			'navigation-link',
+			array(
+				'label'     => sprintf( '<span lang="%s">%s</span>', esc_attr( $language['locale'] ), esc_html( $language['name'] ) ),
+				'url'       => esc_url( $language['url'] ),
+				'kind'      => 'custom',
+				'className' => 'is-language',
+			),
+			''
+		);
+	}
+	return $links;
 }
 
 add_action(
@@ -55,6 +80,17 @@ add_action(
 		}
 		wp_enqueue_script_module( '@mokkram/home' );
 	}
+);
+
+// ข้อความที่พิมพ์บนถุงกาแฟ 3 มิติ อยู่ที่นี่เพื่อให้แปลได้เหมือนข้อความอื่น
+add_filter(
+	'script_module_data_@mokkram/models',
+	fn() => array(
+		'name'   => array( __( 'หมอก', 'mokkram' ), __( 'คราม', 'mokkram' ) ),
+		'weight' => __( '200 กรัม', 'mokkram' ),
+		'farm'   => __( 'ไร่หมอกคราม', 'mokkram' ),
+		'facts'  => array( __( 'อาราบิก้า จ.เชียงราย', 'mokkram' ), __( 'ความสูง 1,250 เมตร', 'mokkram' ), __( 'เก็บด้วยมือ ตากบนแคร่', 'mokkram' ), '', __( 'แปลง บ้านบน', 'mokkram' ), __( 'ชุดที่ 0127', 'mokkram' ) ),
+	)
 );
 
 // จองความสูงของฉากตั้งแต่ต้น หน้าจะได้ไม่กระโดด ถ้าสคริปต์โหลดไม่สำเร็จให้กลับเป็นหน้าอ่านปกติ

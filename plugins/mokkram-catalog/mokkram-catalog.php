@@ -14,11 +14,13 @@ const MOKKRAM_PRODUCT      = 'mokkram_product';
 const MOKKRAM_PRODUCT_TYPE = 'mokkram_product_type';
 
 function mokkram_catalog_register(): void {
+	load_plugin_textdomain( 'mokkram-catalog', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+
 	register_post_type(
 		MOKKRAM_PRODUCT,
 		array(
 			'labels'        => array(
-				'name'                  => 'ผลผลิตและบริการ',
+				'name'                  => __( 'ผลผลิตและบริการ', 'mokkram-catalog' ), // ใช้เป็นหัวข้อหน้ารวมด้วย จึงต้องแปลได้
 				'singular_name'         => 'ผลผลิตหรือบริการ',
 				'add_new'               => 'เพิ่มรายการ',
 				'add_new_item'          => 'เพิ่มผลผลิตหรือบริการ',
@@ -67,6 +69,10 @@ function mokkram_catalog_register(): void {
 	);
 }
 add_action( 'init', 'mokkram_catalog_register' );
+
+// ให้ Polylang แปลรายการและหมวดหมู่ได้ โดยไม่ต้องไปติ๊กในหน้าตั้งค่า
+add_filter( 'pll_get_post_types', fn( array $types ) => $types + array( MOKKRAM_PRODUCT => MOKKRAM_PRODUCT ) );
+add_filter( 'pll_get_taxonomies', fn( array $taxonomies ) => $taxonomies + array( MOKKRAM_PRODUCT_TYPE => MOKKRAM_PRODUCT_TYPE ) );
 
 // เปิดปลั๊กอินครั้งแรก: ใส่หมวดหมู่ตั้งต้น และให้ WordPress รู้จักลิงก์ใหม่
 function mokkram_catalog_activate(): void {

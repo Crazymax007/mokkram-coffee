@@ -4,6 +4,9 @@ import { mix, smooth } from '@mokkram/math';
 
 const gauss = (d2, width) => Math.exp(-d2 / width);
 
+// ข้อความบนถุงมาจาก functions.php ตามภาษาของหน้า
+const PRINT = JSON.parse(document.getElementById('wp-script-module-data-@mokkram/models').textContent);
+
 // ผิวหยาบเล็กๆ ใช้ร่วมกันทุกชิ้น
 function grainTexture() {
 	const canvas = Object.assign(document.createElement('canvas'), { width: 256, height: 256 });
@@ -178,20 +181,19 @@ function drawFront(ctx, look, name, red) {
 	ctx.fill();
 	ctx.fillStyle = look.print;
 	ctx.font = '700 210px Srisakdi';
-	ctx.fillText('หมอก', 512, 400);
-	ctx.fillText('คราม', 512, 580);
+	PRINT.name.forEach((word, i) => ctx.fillText(word, 512, 400 + i * 180));
 	ctx.fillStyle = look.caption;
 	ctx.font = '600 54px Anuphan';
 	ctx.fillText(name, 512, 1420);
 	ctx.font = '400 38px Anuphan';
-	ctx.fillText('200 กรัม', 512, 1480);
+	ctx.fillText(PRINT.weight, 512, 1480);
 }
 
 function drawBack(ctx, look) {
 	ctx.font = '700 108px Srisakdi';
-	ctx.fillText('ไร่หมอกคราม', 512, 430);
+	ctx.fillText(PRINT.farm, 512, 430);
 	ctx.font = '400 46px Anuphan';
-	['อาราบิก้า จ.เชียงราย', 'ความสูง 1,250 เมตร', 'เก็บด้วยมือ ตากบนแคร่', '', 'แปลง บ้านบน', 'ชุดที่ 0127'].forEach((line, i) => ctx.fillText(line, 512, 620 + i * 82));
+	PRINT.facts.forEach((line, i) => ctx.fillText(line, 512, 620 + i * 82));
 	ctx.strokeStyle = look.print;
 	ctx.lineWidth = 5;
 	ctx.setLineDash([22, 16]);

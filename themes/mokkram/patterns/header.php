@@ -17,6 +17,8 @@
 
 <!-- wp:navigation-link {"label":"<?php esc_html_e( 'ข่าวสาร', 'mokkram' ); ?>","url":"<?php echo esc_url( mokkram_page_url( 'news' ) ); ?>","kind":"custom"} /-->
 
+<?php echo mokkram_language_links(); // phpcs:ignore -- ทำความสะอาดไว้ในฟังก์ชันแล้ว ?>
+
 <!-- wp:navigation-link {"label":"<?php esc_html_e( 'ติดต่อ', 'mokkram' ); ?>","url":"<?php echo esc_url( mokkram_page_url( 'contact' ) ); ?>","kind":"custom","className":"is-contact"} /-->
 <!-- /wp:navigation --></div>
 <!-- /wp:group -->

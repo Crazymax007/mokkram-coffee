@@ -38,10 +38,13 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 .site-head { position: relative; z-index: 6; display: flex; align-items: center; gap: 28px; padding: 24px var(--pad); font-size: 17px; font-weight: 600; }
 .site-head .wp-block-site-title { margin: 0; font: 700 26px/1.4 var(--name); }
 .site-head .wp-block-site-title a { text-decoration: none; }
+/* ตัวพิมพ์ใหญ่ของ Srisakdi อ่านยาก M คล้าย N ภาษาอังกฤษจึงใช้ตัวเล็กทั้งหมด */
+:lang(en) :is(.name, .wp-block-site-title) { text-transform: lowercase; }
 .site-head .wp-block-navigation { flex: 1; }
 .site-head .wp-block-navigation__container { gap: clamp(16px, 2.4vw, 34px); width: 100%; }
 .site-head .wp-block-navigation a:hover { text-decoration: underline; }
-.site-head .is-contact { margin-left: auto; }
+.site-head :is(.is-language, .is-contact) { margin-left: auto; }
+.site-head .is-language + .is-contact { margin-left: 0; }
 .home .site-head { position: absolute; inset: 0 0 auto; }
 .home .site-head .wp-block-site-title { display: none; }
 .admin-bar.home .site-head { top: var(--wp-admin--admin-bar--height, 0); }
@@ -60,7 +63,7 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 .site-head .is-menu-open .wp-block-navigation__container { gap: 20px; }
 .site-head .is-menu-open .wp-block-navigation__responsive-container-content { align-items: flex-start; }
 .site-head .is-menu-open .wp-block-navigation-item { font-size: 27px; font-weight: 600; }
-.site-head .is-menu-open .is-contact { margin-left: 0; }
+.site-head .is-menu-open :is(.is-language, .is-contact) { margin-left: 0; }
 .site-head .wp-block-navigation__responsive-container-close { padding: 10px; margin: -10px; }
 
 /* หน้าเนื้อหาทั่วไป */
