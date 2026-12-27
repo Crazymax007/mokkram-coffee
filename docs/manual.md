@@ -84,3 +84,35 @@
 1. สำรองข้อมูลก่อนทุกครั้ง
 2. อัปเดต WordPress และปลั๊กอินที่ **แผงควบคุม → อัปเดต** (Updates)
 3. เปิดหน้าแรก สลับภาษา และลองส่งฟอร์มหนึ่งครั้ง
+
+## ย้ายไปเครื่องใหม่
+
+Git เก็บแค่ธีมกับปลั๊กอินของเรา ส่วนข้อความ รูป บัญชีผู้ใช้ และปลั๊กอินอื่นอยู่ใน Docker ของเครื่องเดิม จึงต้องสำรองออกมาด้วย รันคำสั่งในโฟลเดอร์โปรเจกต์ (บน Windows ให้ใช้ WSL)
+
+**เครื่องเดิม** เปิดเว็บไว้ แล้วสำรองข้อมูล
+
+```bash
+mkdir -p backup
+```
+
+```bash
+docker compose exec -T db sh -c 'mariadb-dump -u"$MARIADB_USER" -p"$MARIADB_PASSWORD" "$MARIADB_DATABASE"' > backup/db.sql
+```
+
+```bash
+docker compose exec -T wordpress tar -C /var/www/html/wp-content --exclude=plugins/mokkram-catalog -czf - plugins uploads languages > backup/files.tar.gz
+```
+
+**เครื่องใหม่** ทำตาม README ข้อ 1 ถึง 3 แต่**ยังไม่ต้องติดตั้ง WordPress** คัดลอกโฟลเดอร์ `backup` มาวางในโปรเจกต์ รอให้ <http://localhost:8080> ขึ้นหน้าเลือกภาษา แล้วรันสองคำสั่งนี้
+
+```bash
+docker compose exec -T db sh -c 'mariadb -u"$MARIADB_USER" -p"$MARIADB_PASSWORD" "$MARIADB_DATABASE"' < backup/db.sql
+```
+
+```bash
+docker compose exec -T wordpress tar -C /var/www/html/wp-content -xzf - < backup/files.tar.gz
+```
+
+เปิดเว็บอีกครั้งจะได้เว็บเดิมครบ เข้าหลังบ้านด้วยบัญชีเดิม
+
+> **ระวัง:** คำสั่งฝั่งเครื่องใหม่จะเขียนทับเว็บที่มีอยู่ และโฟลเดอร์ `backup` มีข้อมูลลูกค้ากับบัญชีผู้ใช้ ห้ามส่งต่อหรืออัปขึ้นที่สาธารณะ

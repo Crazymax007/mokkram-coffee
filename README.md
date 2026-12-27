@@ -2,9 +2,11 @@
 
 เว็บไซต์แนะนำไร่กาแฟบนดอยเชียงราย ทำด้วย WordPress และธีมที่เขียนเอง จุดเด่นคือถุงกาแฟ 3 มิติที่พาย้อนกลับไปดูที่มาเมื่อเลื่อนหน้าเว็บ จากถุง เป็นเมล็ดคั่ว สารกาแฟ ผลสุก จนถึงกิ่งบนต้น
 
+**[เปิดดูเว็บตัวอย่าง](https://mokkram-coffee.ammarin-dokyisun.workers.dev)** · [English version](https://mokkram-coffee.ammarin-dokyisun.workers.dev/en/)
+
 ![หน้าแรก ถุงกาแฟกลางหมอกบนดอย และฉากเมล็ดกาแฟคั่ว](docs/preview.jpg)
 
-> หมอกครามเป็นไร่สมมติ เว็บนี้เป็นตัวอย่างผลงาน ไม่ใช่ธุรกิจจริง
+> หมอกครามเป็นไร่สมมติ เว็บนี้เป็นตัวอย่างผลงาน ไม่ใช่ธุรกิจจริง เว็บที่เปิดดูได้เป็นฉบับไฟล์สำเร็จรูป จึงไม่มีหลังบ้านและฟอร์มไม่ส่งข้อมูลจริง ถ้าอยากลองหลังบ้าน ให้เปิดในเครื่องตามขั้นตอนด้านล่าง
 
 **In English:** A demo website for a fictional coffee farm in Chiang Rai, Thailand. It is a bilingual (Thai/English) WordPress site with a custom block theme, a small plugin for products and contact details, and a 3D coffee bag that travels back to the branch as you scroll. The bag, beans, cherries and leaves are all modelled in code with three.js.
 
@@ -23,7 +25,14 @@
 
 ## ลองเปิดในเครื่อง
 
-ต้องมี [Docker Desktop](https://www.docker.com/products/docker-desktop/) หรือ [OrbStack](https://orbstack.dev/) เปิดอยู่ก่อน
+ต้องมีสองอย่างนี้ในเครื่อง
+
+- [Git](https://git-scm.com/downloads)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) หรือ [OrbStack](https://orbstack.dev/) (เฉพาะ Mac) เปิดทิ้งไว้
+
+ไม่ต้องติดตั้ง PHP ฐานข้อมูล หรือ WordPress เอง และต้องไม่มีโปรแกรมอื่นใช้พอร์ต 8080 กับ 3307 อยู่
+
+สิ่งที่ได้คือเว็บใหม่ที่มีธีมและหน้าหลักพร้อมเนื้อหาตั้งต้น ส่วนผลผลิต ข่าว และเนื้อหาภาษาอังกฤษต้องเพิ่มเอง
 
 **1. ดาวน์โหลดโปรเจกต์**
 
@@ -80,7 +89,7 @@ flowchart LR
   E["plugins/mokkram-catalog<br>ผลผลิตและบริการ"] --> B
 ```
 
-repo นี้เก็บเฉพาะธีม ปลั๊กอิน และการตั้งค่า ส่วนข้อความและรูปที่ใส่ผ่านหลังบ้านอยู่ใน Docker ของแต่ละเครื่อง คนที่โหลดไปจึงเริ่มจากเว็บเปล่า
+repo นี้เก็บเฉพาะธีม ปลั๊กอิน และการตั้งค่า ส่วนข้อความและรูปที่ใส่ผ่านหลังบ้านอยู่ใน Docker ของแต่ละเครื่อง คนที่โหลดไปจึงเริ่มจากเว็บใหม่ ถ้าต้องการย้ายเว็บเดิมไปทั้งหมด ดูหัวข้อ[ย้ายไปเครื่องใหม่](docs/manual.md#ย้ายไปเครื่องใหม่)
 
 | ที่อยู่ | คืออะไร |
 |---|---|
