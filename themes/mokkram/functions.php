@@ -59,6 +59,9 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		wp_enqueue_style( 'mokkram', get_theme_file_uri( 'style.css' ), array(), mokkram_version( 'style.css' ) );
+		if ( function_exists( 'pll_the_languages' ) ) {
+			wp_enqueue_script( 'mokkram-language', get_theme_file_uri( 'assets/js/language.js' ), array(), mokkram_version( 'assets/js/language.js' ), false );
+		}
 
 		if ( ! is_front_page() ) {
 			wp_enqueue_style( 'mokkram-pages', get_theme_file_uri( 'assets/css/pages.css' ), array( 'mokkram' ), mokkram_version( 'assets/css/pages.css' ) );

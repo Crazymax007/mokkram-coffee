@@ -50,7 +50,8 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 .site-head .is-language { --fill: var(--deep); --on-fill: #fff; border: 2px solid var(--fill); border-right: 0; border-radius: 99px 0 0 99px; font-size: 15px; }
 .site-head .is-language + .is-language { margin-left: calc(var(--gap) * -1); border: 2px solid var(--fill); border-left: 0; border-radius: 0 99px 99px 0; }
 .site-head .is-language a { min-width: 46px; padding: 6px 12px; border-radius: 99px; text-align: center; justify-content: center; }
-.site-head .is-language.is-current a { margin: -2px; padding: 8px 14px; color: var(--on-fill); background: var(--fill); }
+.site-head .is-language.is-current a { margin: -2px; padding: 8px 14px; color: var(--on-fill); background: var(--fill); view-transition-name: language; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .5s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
 .home .site-head { position: absolute; inset: 0 0 auto; }
 .home .site-head .wp-block-site-title { display: none; }
 .admin-bar.home .site-head { top: var(--wp-admin--admin-bar--height, 0); }

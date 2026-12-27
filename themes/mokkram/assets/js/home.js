@@ -268,7 +268,7 @@ function start(hero, story, back, pick) {
 		if (first) {
 			target.forEach((v, i) => (pose[i] = v));
 			progress = progressTarget;
-			if (!still && y < vh * 0.5) {
+			if (!still && y < vh * 0.5 && !window.mokkramSwitch) {
 				pose[1] = -2.4; // ถุงลอยขึ้นมาตอนเปิดหน้า
 				pose[4] -= 3;
 			}
@@ -339,6 +339,7 @@ function start(hero, story, back, pick) {
 		const seen = y < path.at(-1)[0];
 		canvas.style.visibility = seen ? 'visible' : 'hidden';
 		if (seen) renderer.render(scene, camera);
+		window.mokkramSwitch?.ready(); // เพิ่งสลับภาษามา บอกว่าฉากพร้อมแล้ว
 
 		// หยุดวาดเมื่อไม่มีอะไรขยับ จะได้ไม่กินแบต
 		quietFrames = movement < 0.002 ? quietFrames + 1 : 0;
@@ -351,7 +352,7 @@ function start(hero, story, back, pick) {
 	}
 
 	measure();
-	choose(Math.min(1, roasts.length - 1));
+	choose(roasts[window.mokkramSwitch?.roast] ? window.mokkramSwitch.roast : Math.min(1, roasts.length - 1));
 	setupTravel({
 		veil,
 		still,
@@ -385,5 +386,6 @@ try {
 	start(...sections);
 } catch (error) {
 	root.classList.remove('scene');
+	window.mokkramSwitch?.ready();
 	console.warn('แสดงหน้าแบบไม่มีฉาก 3 มิติ:', error.message);
 }
