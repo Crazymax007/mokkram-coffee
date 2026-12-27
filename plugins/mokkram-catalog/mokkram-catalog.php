@@ -1,0 +1,83 @@
+<?php
+/**
+ * Plugin Name: Mok Kram Catalog
+ * Description: เพิ่มเมนู "ผลผลิตและบริการ" ในหลังบ้าน พร้อมหมวดหมู่ ข้อมูลยังอยู่แม้เปลี่ยนธีม
+ * Version: 0.1.0
+ * Requires at least: 7.2
+ * Requires PHP: 8.4
+ * Text Domain: mokkram-catalog
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const MOKKRAM_PRODUCT      = 'mokkram_product';
+const MOKKRAM_PRODUCT_TYPE = 'mokkram_product_type';
+
+function mokkram_catalog_register(): void {
+	register_post_type(
+		MOKKRAM_PRODUCT,
+		array(
+			'labels'        => array(
+				'name'                  => 'ผลผลิตและบริการ',
+				'singular_name'         => 'ผลผลิตหรือบริการ',
+				'add_new'               => 'เพิ่มรายการ',
+				'add_new_item'          => 'เพิ่มผลผลิตหรือบริการ',
+				'edit_item'             => 'แก้ไขรายการ',
+				'new_item'              => 'รายการใหม่',
+				'view_item'             => 'ดูรายการ',
+				'view_items'            => 'ดูผลผลิตและบริการ',
+				'search_items'          => 'ค้นหารายการ',
+				'not_found'             => 'ยังไม่มีรายการ',
+				'not_found_in_trash'    => 'ไม่มีรายการในถังขยะ',
+				'all_items'             => 'รายการทั้งหมด',
+				'featured_image'        => 'รูปหลัก',
+				'set_featured_image'    => 'เลือกรูปหลัก',
+				'remove_featured_image' => 'เอารูปหลักออก',
+				'use_featured_image'    => 'ใช้เป็นรูปหลัก',
+			),
+			'public'        => true,
+			'has_archive'   => true,
+			'rewrite'       => array( 'slug' => 'products' ),
+			'menu_icon'     => 'dashicons-coffee',
+			'menu_position' => 5,
+			'show_in_rest'  => true, // ใช้หน้าแก้ไขแบบบล็อก
+			'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ),
+		)
+	);
+
+	register_taxonomy(
+		MOKKRAM_PRODUCT_TYPE,
+		MOKKRAM_PRODUCT,
+		array(
+			'labels'            => array(
+				'name'          => 'หมวดหมู่',
+				'singular_name' => 'หมวดหมู่',
+				'all_items'     => 'หมวดหมู่ทั้งหมด',
+				'edit_item'     => 'แก้ไขหมวดหมู่',
+				'add_new_item'  => 'เพิ่มหมวดหมู่',
+				'new_item_name' => 'ชื่อหมวดหมู่ใหม่',
+				'search_items'  => 'ค้นหาหมวดหมู่',
+				'not_found'     => 'ยังไม่มีหมวดหมู่',
+			),
+			'hierarchical'      => true, // เลือกจากช่องติ๊ก ไม่ต้องพิมพ์เอง
+			'show_admin_column' => true,
+			'show_in_rest'      => true,
+			'rewrite'           => array( 'slug' => 'product-type' ),
+		)
+	);
+}
+add_action( 'init', 'mokkram_catalog_register' );
+
+// เปิดปลั๊กอินครั้งแรก: ใส่หมวดหมู่ตั้งต้น และให้ WordPress รู้จักลิงก์ใหม่
+function mokkram_catalog_activate(): void {
+	mokkram_catalog_register();
+
+	if ( ! get_terms( array( 'taxonomy' => MOKKRAM_PRODUCT_TYPE, 'hide_empty' => false, 'fields' => 'ids' ) ) ) {
+		foreach ( array( 'roasted' => 'เมล็ดคั่ว', 'green' => 'สารกาแฟ', 'tour' => 'ทัวร์ไร่', 'workshop' => 'เวิร์กช็อป' ) as $slug => $name ) {
+			wp_insert_term( $name, MOKKRAM_PRODUCT_TYPE, array( 'slug' => $slug ) );
+		}
+	}
+	flush_rewrite_rules();
+}
+register_activation_hook( __FILE__, 'mokkram_catalog_activate' );
+register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );

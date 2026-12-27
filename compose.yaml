@@ -36,6 +36,8 @@ services:
       - wp_data:/var/www/html
       # ธีมของเรา: แก้ไฟล์ในโฟลเดอร์นี้แล้วเว็บเห็นทันที
       - ./themes/mokkram:/var/www/html/wp-content/themes/mokkram
+      # ปลั๊กอินของเรา: ข้อมูลผลผลิตและบริการ
+      - ./plugins/mokkram-catalog:/var/www/html/wp-content/plugins/mokkram-catalog
 
 # ข้อมูลอยู่ใน volume จึงไม่หายเมื่อปิดหรือสร้าง container ใหม่
 volumes:
