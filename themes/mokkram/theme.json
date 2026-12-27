@@ -1,0 +1,210 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.2/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{
+					"slug": "deep",
+					"name": "ครามเข้ม",
+					"color": "#14224a"
+				},
+				{
+					"slug": "kram",
+					"name": "คราม",
+					"color": "#233c7d"
+				},
+				{
+					"slug": "mid",
+					"name": "ครามกลาง",
+					"color": "#5877ad"
+				},
+				{
+					"slug": "pale",
+					"name": "ครามอ่อน",
+					"color": "#b9cbe2"
+				},
+				{
+					"slug": "mist",
+					"name": "ขาวหมอก",
+					"color": "#e3eaef"
+				},
+				{
+					"slug": "cherry",
+					"name": "แดงผลเชอร์รี",
+					"color": "#c92f28"
+				},
+				{
+					"slug": "leaf",
+					"name": "เขียวใบกาแฟ",
+					"color": "#1f4a3c"
+				},
+				{
+					"slug": "white",
+					"name": "ขาว",
+					"color": "#ffffff"
+				}
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": false,
+			"fontFamilies": [
+				{
+					"slug": "body",
+					"name": "Anuphan",
+					"fontFamily": "Anuphan, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Anuphan",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/Anuphan-400.ttf"
+							]
+						},
+						{
+							"fontFamily": "Anuphan",
+							"fontWeight": "600",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/Anuphan-600.ttf"
+							]
+						}
+					]
+				},
+				{
+					"slug": "name",
+					"name": "Srisakdi (ชื่อไร่)",
+					"fontFamily": "Srisakdi, serif",
+					"fontFace": [
+						{
+							"fontFamily": "Srisakdi",
+							"fontWeight": "700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/Srisakdi-700.ttf"
+							]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "small",
+					"name": "เล็ก",
+					"size": "14px"
+				},
+				{
+					"slug": "medium",
+					"name": "ปกติ",
+					"size": "16px"
+				},
+				{
+					"slug": "large",
+					"name": "ใหญ่",
+					"size": "19px"
+				},
+				{
+					"slug": "x-large",
+					"name": "หัวข้อ",
+					"size": "clamp(25px, 2.5vw, 38px)"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1200px"
+		},
+		"custom": {
+			"pad": "clamp(20px, 4.5vw, 76px)",
+			"radius": "18px"
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--mist)",
+			"text": "var(--wp--preset--color--deep)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--body)",
+			"fontSize": "16px",
+			"lineHeight": "1.7"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontWeight": "600",
+					"lineHeight": "1.4"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--x-large)"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--x-large)"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "19px"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "currentColor"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--cherry)",
+					"text": "var(--wp--preset--color--white)"
+				},
+				"typography": {
+					"fontSize": "16px",
+					"fontWeight": "600",
+					"lineHeight": "1.7"
+				},
+				"border": {
+					"radius": "99px",
+					"width": "0"
+				},
+				"spacing": {
+					"padding": {
+						"top": "10px",
+						"right": "24px",
+						"bottom": "10px",
+						"left": "24px"
+					}
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--deep)",
+						"text": "var(--wp--preset--color--white)"
+					}
+				}
+			}
+		}
+	},
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "ส่วนหัว",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "ท้ายเว็บ",
+			"area": "footer"
+		}
+	]
+}
