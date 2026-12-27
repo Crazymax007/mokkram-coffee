@@ -187,6 +187,19 @@ add_action(
 	}
 );
 
+// ไอคอนบนแท็บเป็นรูปถุงกาแฟ ถ้าตั้งไอคอนเองที่ การตั้งค่า → ทั่วไป จะใช้อันนั้นแทน
+add_filter(
+	'get_site_icon_url',
+	function ( $url, $size ) {
+		// 180 คือไอคอนบนหน้าจอโฮมของ iPhone ซึ่งต้องมีพื้นหลังทึบ
+		$file = 180 === (int) $size ? 180 : ( $size <= 32 ? 32 : 192 );
+		$file = "assets/images/icon-$file.png";
+		return $url ?: get_theme_file_uri( $file ) . '?ver=' . mokkram_version( $file );
+	},
+	10,
+	2
+);
+
 // เปิดใช้ธีมครั้งแรกแล้วมีหน้าครบให้แก้ทันที หน้าที่มีอยู่แล้วจะไม่ไปยุ่ง
 function mokkram_create_pages(): void {
 	$titles = array(
