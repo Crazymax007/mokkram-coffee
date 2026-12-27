@@ -38,6 +38,17 @@ services:
       - ./themes/mokkram:/var/www/html/wp-content/themes/mokkram
       # ปลั๊กอินของเรา: ข้อมูลผลผลิตและบริการ
       - ./plugins/mokkram-catalog:/var/www/html/wp-content/plugins/mokkram-catalog
+      # อีเมลที่เว็บส่งจะมาอยู่ในโฟลเดอร์นี้
+      - ./mail:/mail
+    configs:
+      - source: mail
+        target: /usr/local/etc/php/conf.d/mail.ini
+
+# ในเครื่องไม่ส่งอีเมลออกไปจริง แต่เก็บเป็นไฟล์ .eml ให้เปิดดูแทน
+configs:
+  mail:
+    content: |
+      sendmail_path = "sh -c 'cat > /mail/$$(date +%Y%m%d-%H%M%S-%N).eml'"
 
 # ข้อมูลอยู่ใน volume จึงไม่หายเมื่อปิดหรือสร้าง container ใหม่
 volumes:
