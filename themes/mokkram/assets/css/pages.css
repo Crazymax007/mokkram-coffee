@@ -48,7 +48,26 @@
 .channels { margin: 30px 0 16px; }
 .channels li { display: grid; grid-template-columns: 8em 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid #14224a2e; }
 .channels strong { font-weight: 600; }
-.map { display: block; width: 100%; height: 100%; min-height: 460px; border: 0; border-radius: var(--radius); background: var(--pale); }
+.contact-form { align-self: start; padding: clamp(22px, 2.6vw, 40px); border-radius: var(--radius); background: #fff; }
+.contact-form h2 { font-size: 25px; }
+.contact-form p { margin-top: 16px; }
+.contact-form label { font-weight: 600; }
+.contact-form :is(input:not([type="checkbox"], [type="submit"]), select, textarea) { display: block; width: 100%; margin-top: 4px; padding: 11px 14px; border: 1px solid #14224a80; border-radius: 10px; background: #fff; color: inherit; font: inherit; font-weight: 400; }
+.contact-form select.wpcf7-select { appearance: none; padding-right: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2314224a' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center; }
+.contact-form textarea { resize: vertical; }
+.contact-form .wpcf7-list-item { margin: 0; }
+.contact-form .wpcf7-list-item label { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-weight: 400; }
+.contact-form [type="checkbox"] { width: 20px; height: 20px; margin: 4px 0 0; accent-color: var(--deep); }
+.contact-form [type="submit"] { padding: 11px 28px; border: 0; border-radius: 99px; background: var(--deep); color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .25s; }
+.contact-form [type="submit"]:hover { background: var(--kram); }
+.contact-form .submitting [type="submit"] { opacity: .6; pointer-events: none; }
+.contact-form .wpcf7-spinner { margin: 0 12px; background-color: var(--deep); }
+.contact-form .wpcf7-not-valid { border-color: var(--cherry) !important; }
+.contact-form .wpcf7-not-valid-tip { margin-top: 4px; color: var(--cherry); font-size: 15px; font-weight: 400; }
+.contact-form .wpcf7 form .wpcf7-response-output { margin: 18px 0 0; padding: 12px 16px; border: 0; border-radius: 10px; background: var(--mist); }
+.contact-form .wpcf7 form:is(.invalid, .failed, .spam) .wpcf7-response-output { background: #fbe9e8; }
+.contact .map { grid-column: 1 / -1; }
+.map { display: block; width: 100%; height: 440px; border: 0; border-radius: var(--radius); background: var(--pale); }
 
 /* ข่าวสาร */
 .news { padding: 5vh var(--pad) 12vh; min-height: 60vh; }
@@ -76,7 +95,7 @@
 	.step:nth-of-type(odd) .step-text { order: 0; }
 	.step-text { padding: 22px var(--pad) 9vh; }
 	.people img { height: 78vw; }
-	.map { height: 66vh; min-height: 0; }
+	.map { height: 60vh; }
 	.news-list .wp-block-post { grid-template-columns: 1fr; gap: 6px; }
 	.news-list .wp-block-post-featured-image { order: -1; margin-bottom: 8px; }
 }

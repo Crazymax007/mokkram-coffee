@@ -97,6 +97,14 @@ add_filter(
 	)
 );
 
+// ยังไม่ได้เปิด Contact Form 7 หน้าติดต่อจะซ่อนส่วนฟอร์ม ไม่โชว์โค้ดดิบ
+add_filter(
+	'render_block_core/group',
+	fn( string $html, array $block ): string => 'contact-form' === ( $block['attrs']['className'] ?? '' ) && ! shortcode_exists( 'contact-form-7' ) ? '' : $html,
+	10,
+	2
+);
+
 // จองความสูงของฉากตั้งแต่ต้น หน้าจะได้ไม่กระโดด ถ้าสคริปต์โหลดไม่สำเร็จให้กลับเป็นหน้าอ่านปกติ
 add_action(
 	'wp_head',
@@ -158,6 +166,7 @@ function mokkram_create_pages(): void {
 		'process' => 'การผลิต',
 		'contact' => 'ติดต่อเรา',
 		'news'    => 'ข่าวจากไร่',
+		'privacy' => 'นโยบายความเป็นส่วนตัว',
 	);
 	if ( 'page' === get_option( 'show_on_front' ) ) {
 		unset( $titles['home'] );
@@ -191,7 +200,7 @@ function mokkram_create_pages(): void {
 			array(
 				'ID'            => $id,
 				'post_content'  => wp_slash( $pattern['content'] ),
-				'page_template' => 'home' === $slug ? '' : 'page-wide',
+				'page_template' => in_array( $slug, array( 'home', 'privacy' ), true ) ? '' : 'page-wide',
 			)
 		);
 	}
@@ -204,6 +213,9 @@ function mokkram_create_pages(): void {
 	}
 	if ( ! empty( $ids['news'] ) && ! get_option( 'page_for_posts' ) ) {
 		update_option( 'page_for_posts', $ids['news'] );
+	}
+	if ( ! empty( $ids['privacy'] ) && 'publish' !== get_post_status( (int) get_option( 'wp_page_for_privacy_policy' ) ) ) {
+		update_option( 'wp_page_for_privacy_policy', $ids['privacy'] );
 	}
 }
 add_action( 'after_switch_theme', 'mokkram_create_pages' );

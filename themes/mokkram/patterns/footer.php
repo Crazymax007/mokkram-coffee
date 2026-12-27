@@ -61,6 +61,10 @@
 <p><?php esc_html_e( 'เว็บไซต์ตัวอย่าง ไม่ใช่ธุรกิจจริง', 'mokkram' ); ?></p>
 <!-- /wp:paragraph -->
 
+<!-- wp:paragraph -->
+<p><a href="<?php echo esc_url( mokkram_page_url( 'privacy' ) ); ?>"><?php esc_html_e( 'นโยบายความเป็นส่วนตัว', 'mokkram' ); ?></a></p>
+<!-- /wp:paragraph -->
+
 <!-- wp:details -->
 <details class="wp-block-details"><summary><?php esc_html_e( 'ที่มาของภาพถ่าย', 'mokkram' ); ?></summary><!-- wp:paragraph -->
 <p><a href="https://commons.wikimedia.org/wiki/File:Phu_Chi_Fa_(%E0%B8%A0%E0%B8%B9%E0%B8%8A%E0%B8%B5%E0%B9%89%E0%B8%9F%E0%B9%89%E0%B8%B2).jpg">WizardofWisdom</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Coffee_Harvest_Laos.jpg">Thomas Schoch</a> <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Coffee_Cupping-1.jpg">Visitor7</a> <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Coffea_arabica_003.JPG">H. Zell (1)</a> <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Coffea_arabica_006.JPG">H. Zell (2)</a> <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Maejantai_Chiang_Rai_province_04.JPG">Takeaway</a> <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Coffee_Bean_Drying_Table_-_Tanzania.jpg">Harald Ulver</a> <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Beans_Dropping_from_a_Coffee_Roaster.JPG">Jkafader</a> <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>

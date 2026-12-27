@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Mok Kram Catalog
- * Description: เพิ่มเมนู "ผลผลิตและบริการ" ในหลังบ้าน พร้อมหมวดหมู่ ข้อมูลยังอยู่แม้เปลี่ยนธีม
+ * Description: เพิ่มเมนู "ผลผลิตและบริการ" ในหลังบ้าน พร้อมหมวดหมู่ และเตรียมฟอร์มติดต่อให้ Contact Form 7 ข้อมูลยังอยู่แม้เปลี่ยนธีม
  * Version: 0.1.0
  * Requires at least: 7.2
  * Requires PHP: 8.4
@@ -9,6 +9,8 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+require_once __DIR__ . '/contact-form.php';
 
 const MOKKRAM_PRODUCT      = 'mokkram_product';
 const MOKKRAM_PRODUCT_TYPE = 'mokkram_product_type';

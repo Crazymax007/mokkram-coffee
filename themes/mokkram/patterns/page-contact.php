@@ -50,6 +50,20 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
+<!-- wp:group {"className":"contact-form"} -->
+<div class="wp-block-group contact-form"><!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'ฝากข้อความไว้', 'mokkram' ); ?></h2>
+<!-- /wp:heading -->
+
+<!-- wp:shortcode -->
+[contact-form-7 title="<?php esc_attr_e( 'ฟอร์มติดต่อ', 'mokkram' ); ?>"]
+<!-- /wp:shortcode -->
+
+<!-- wp:paragraph {"fontSize":"small"} -->
+<p class="has-small-font-size"><?php esc_html_e( 'เว็บตัวอย่าง ไม่ต้องใส่ข้อมูลจริง', 'mokkram' ); ?> <a href="<?php echo esc_url( mokkram_page_url( 'privacy' ) ); ?>"><?php esc_html_e( 'อ่านนโยบายความเป็นส่วนตัว', 'mokkram' ); ?></a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
 <!-- wp:html -->
 <iframe class="map" title="<?php esc_attr_e( 'แผนที่อำเภอแม่สรวย จังหวัดเชียงราย', 'mokkram' ); ?>" src="https://www.google.com/maps?q=%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%AA%E0%B8%A3%E0%B8%A7%E0%B8%A2+%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2&amp;z=11&amp;hl=<?php echo esc_attr( substr( determine_locale(), 0, 2 ) ); ?>&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 <!-- /wp:html --></section>
