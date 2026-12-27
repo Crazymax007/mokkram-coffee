@@ -12,6 +12,12 @@
 .hero .wp-block-cover__inner-container { position: absolute; z-index: 5; left: var(--pad); top: min(15vh, 160px); width: auto; color: inherit; }
 .hero h1 { margin-left: -.04em; font-size: 11.6vw; }
 .hero p { max-width: 21em; margin: 4px 0 20px; font-size: 18px; }
+/* หน้าต่างเตี้ย ย่อชื่อและขยับขึ้น ข้อความจะได้ไม่ทับภูเขา */
+@media (min-width: 761px) and (max-height: 760px) {
+	.hero .wp-block-cover__inner-container { top: 76px; }
+	.hero h1 { font-size: min(11.6vw, 19vh); }
+	.hero p { max-width: min(34em, 46vw); margin-bottom: 14px; }
+}
 
 /* เกี่ยวกับไร่ */
 .story { background: linear-gradient(var(--mist), #cfdbe6 62%, #b4c6da); }

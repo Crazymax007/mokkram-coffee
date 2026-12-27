@@ -156,6 +156,7 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 .end-columns ul { margin-top: 12px; }
 .end-columns li + li { margin-top: 9px; }
 .end li a { text-decoration-color: #ffffff60; }
+.end .contact-list a { display: inline-block; padding-block: 4px; }
 .end-more { margin-top: 14px; }
 .end .wp-block-latest-posts li { display: flex; flex-direction: column-reverse; align-items: flex-start; }
 .end .wp-block-latest-posts__post-date { color: var(--pale); font-size: 14px; }
