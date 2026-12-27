@@ -78,6 +78,17 @@ add_filter(
 	2
 );
 
+// รายการที่ยังไม่ใส่รูป ใช้ลายภูเขาแทนในหน้ารวม ส่วนหน้ารายละเอียดแสดงแค่ข้อความ
+add_filter(
+	'render_block_core/post-featured-image',
+	function ( string $html ): string {
+		if ( '' !== $html || 'mokkram_product' !== get_post_type() || is_singular() ) {
+			return $html;
+		}
+		return '<figure class="wp-block-post-featured-image no-photo" aria-hidden="true"></figure>';
+	}
+);
+
 // เปิดใช้ธีมครั้งแรกแล้วมีหน้าแรกให้แก้ทันที ถ้าตั้งหน้าแรกไว้แล้วจะไม่ไปยุ่ง
 function mokkram_create_home_page(): void {
 	if ( 'page' === get_option( 'show_on_front' ) ) {

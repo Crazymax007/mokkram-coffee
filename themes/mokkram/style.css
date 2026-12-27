@@ -82,6 +82,8 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 .catalog-list .wp-block-post { position: relative; }
 .catalog-list .wp-block-post-featured-image { margin: 0 0 16px; aspect-ratio: 3 / 2; overflow: clip; border-radius: var(--radius); }
 .catalog-list .wp-block-post-featured-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s; }
+/* ลายเดียวกับบนถุง */
+.catalog-list .no-photo { background: var(--wp--preset--color--kram) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' preserveAspectRatio='xMidYMax slice'><g stroke='%23fff' stroke-opacity='.7' stroke-width='2' stroke-dasharray='10 7'><path stroke='none' fill='%235877ad' d='M0 235 130 150 290 250 440 130 600 225V400H0z'/><path fill='none' d='M0 247 130 162 290 262 440 142 600 237'/><path stroke='none' fill='%238fa9cf' d='M0 305 170 225 340 320 490 230 600 300V400H0z'/><path fill='none' d='M0 317 170 237 340 332 490 242 600 312'/></g><circle cx='490' cy='82' r='22' fill='%23c92f28'/></svg>") center bottom / cover; }
 .catalog-list .wp-block-post:hover img { transform: scale(1.04); }
 .catalog-list h2 { margin: 2px 0 6px; font-size: 25px; }
 .catalog-list h2 a { text-decoration: none; }
