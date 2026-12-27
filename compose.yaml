@@ -1,0 +1,43 @@
+services:
+  # ฐานข้อมูล: เก็บข้อความ หน้า ผู้ใช้ และการตั้งค่าทั้งหมดของเว็บ
+  db:
+    image: mariadb:11.8
+    ports:
+      - "127.0.0.1:3307:3306"
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${DB_PASSWORD:?ยังไม่มี DB_PASSWORD ในไฟล์ .env}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+
+  # ตัวเว็บ: Apache + PHP + ไฟล์ WordPress
+  wordpress:
+    image: wordpress:7.2-php8.4-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      # 127.0.0.1 = เปิดได้เฉพาะจากเครื่องนี้
+      - "127.0.0.1:8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      # แสดงข้อผิดพลาดของ PHP ระหว่างพัฒนา
+      WORDPRESS_DEBUG: "1"
+    volumes:
+      - wp_data:/var/www/html
+      # ธีมของเรา: แก้ไฟล์ในโฟลเดอร์นี้แล้วเว็บเห็นทันที
+      - ./themes/mokkram:/var/www/html/wp-content/themes/mokkram
+
+# ข้อมูลอยู่ใน volume จึงไม่หายเมื่อปิดหรือสร้าง container ใหม่
+volumes:
+  db_data:
+  wp_data:
