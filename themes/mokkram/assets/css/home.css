@@ -1,0 +1,145 @@
+/*
+ * หน้าแรก
+ * ส่วนแรกคือหน้าที่อ่านได้โดยไม่มีสคริปต์ และเป็นหน้าตาในหน้าแก้ไขด้วย
+ * กฎที่ขึ้นต้นด้วย .scene ใช้เมื่อฉาก 3 มิติทำงาน (assets/js/home.js)
+ */
+.hero, .story, .back, .visit, .pick, .std { position: relative; }
+
+/* หน้าเปิด */
+.hero.wp-block-cover { display: block; height: 112vh; min-height: 640px; padding: 0; overflow: clip; color: var(--deep); }
+.hero > .wp-block-cover__image-background { height: 112%; object-position: 40% 0; filter: saturate(1.08); }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 44vh; background: linear-gradient(#e3eaef00, #e3eaefb0 55%, var(--mist)); pointer-events: none; }
+.hero .wp-block-cover__inner-container { position: absolute; z-index: 5; left: var(--pad); top: min(15vh, 160px); width: auto; color: inherit; }
+.hero h1 { margin-left: -.04em; font-size: 11.6vw; }
+.hero p { max-width: 21em; margin: 4px 0 20px; font-size: 18px; }
+
+/* เกี่ยวกับไร่ */
+.story { background: linear-gradient(var(--mist), #cfdbe6 62%, #b4c6da); }
+.story-in { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; padding: 12vh var(--pad); }
+.story-in p { max-width: 24em; margin-top: 14px; }
+.facts { justify-self: end; width: min(100%, 250px); }
+.facts li + li { margin-top: 20px; padding-top: 20px; border-top: 1px solid #14224a2e; }
+.facts strong { display: block; font-size: 25px; font-weight: 600; line-height: 1.4; }
+
+/* ย้อนเวลา */
+.back { padding: 12vh var(--pad); color: #fff; background: var(--deep); display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 40px; }
+.stage .name { margin-left: -.04em; font-size: 90px; line-height: 1.72; }
+.stage h2 { font-size: clamp(20px, 1.75vw, 27px); }
+.stage h2 + p { max-width: 22em; margin-top: 8px; }
+
+/* พาชมไร่: ภาพขยายเมื่อชี้หรือโฟกัส */
+.visit { z-index: 4; padding: 13vh var(--pad) 14vh; color: #fff; background: var(--leaf); }
+.visit-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
+.visit .wp-element-button:hover { background: #fff; color: var(--deep); }
+.tours { display: flex; gap: 14px; height: 70vh; min-height: 430px; }
+.tours .wp-block-cover { flex: 1; align-items: flex-end; justify-content: flex-start; min-height: 0; padding: 24px 28px; overflow: clip; border-radius: var(--radius); transition: flex .7s cubic-bezier(.2, .8, .2, 1); }
+.tours:not(:hover):not(:focus-within) .wp-block-cover:first-child, .tours .wp-block-cover:is(:hover, :focus-within) { flex: 1.75; }
+.tours .wp-block-cover__image-background { transition: transform 1.2s; }
+.tours .wp-block-cover:hover .wp-block-cover__image-background { transform: scale(1.04); }
+.tours .wp-block-cover__background { inset: 35% 0 0; opacity: 1 !important; background: linear-gradient(#0a171200, #0a1712d9) !important; }
+.tours .wp-block-cover__inner-container { position: static; z-index: 1; width: auto; max-width: 25em; }
+.tours :is(h3, p) { position: relative; z-index: 1; }
+.tours h3 { position: static; font-size: 23px; line-height: 1.5; }
+.tours h3 a { text-decoration: none; }
+.tours h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: var(--radius); }
+.tours h3 a:focus-visible { outline: 0; }
+.tours h3 a:focus-visible::after { outline: 3px solid #fff; outline-offset: -7px; }
+
+/* เลือกระดับคั่ว */
+.pick { --ink: var(--deep); --on: #fff; isolation: isolate; overflow: clip; padding: 12vh var(--pad); color: var(--ink); background: #bdcfe5; transition: color .5s; }
+.roasts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 22px 0 20px; }
+.pick .wp-element-button:hover { background: var(--ink); color: var(--on); }
+.b2b { margin-top: 28px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+
+/* มาตรฐาน: ป้ายผ้าเย็บแบบเดียวกับลายบนถุง */
+.std { z-index: 4; overflow: clip; display: grid; grid-template-columns: 1fr 2.6fr; gap: 4vw; align-items: center; padding: 14vh var(--pad); background: var(--mist); }
+.std p { margin-top: 8px; }
+.tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.tag { position: relative; padding: 46px 26px 40px; color: #fff; background: var(--wp--preset--color--kram); rotate: -1.6deg; transition: rotate .5s, translate .5s; box-shadow: 0 14px 24px -14px #14224a80; }
+.tag:nth-child(3n + 2) { background: var(--leaf); rotate: 1.1deg; }
+.tag:nth-child(3n) { background: #466499; rotate: -.7deg; }
+.tag:hover { rotate: 0deg; translate: 0 -6px; }
+.tag::before { content: ""; position: absolute; inset: 9px; border: 2px dashed #ffffffa0; pointer-events: none; }
+.tag::after { content: ""; position: absolute; top: -13px; left: 50%; width: 46px; height: 26px; margin-left: -23px; background: var(--cherry); }
+
+/* ---------- ฉาก 3 มิติ ---------- */
+.scene-canvas { position: fixed; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+.veil { position: fixed; inset: 0; z-index: 8; opacity: 0; pointer-events: none; background: var(--fog) center / cover, linear-gradient(#c3d2e2, #a9bdd4); }
+
+.fog { position: absolute; left: 0; width: 200%; height: 46vh; pointer-events: none; background: var(--fog) 0 0 / 50% 100% repeat-x; animation: drift 90s linear infinite; }
+.fog-far { top: 44vh; opacity: .6; }
+.fog-low, .fog-front { bottom: 0; height: 62vh; animation-direction: reverse; }
+.fog-low { opacity: .95; animation-duration: 60s; }
+.fog-front { z-index: 4; opacity: calc(.6 * var(--front, 1)); animation-duration: 75s; }
+.end .fog { z-index: 1; top: 26vh; opacity: .22; }
+@keyframes drift { to { transform: translateX(-50%); } }
+
+/* ถุงอยู่กลางจอ ข้อความสองข้าง */
+.scene .story { height: 160vh; padding-bottom: 42vh; }
+.scene .story-in { position: sticky; top: 0; z-index: 4; grid-template-columns: 1fr 34vw 1fr; gap: 0; height: 100svh; padding-block: 0; }
+.scene .facts { grid-column: 3; }
+.ridges { position: absolute; inset: auto 0 0; width: 100%; height: 72vh; }
+
+.scene .back { display: block; height: 620vh; padding: 0; }
+.pin { position: sticky; top: 0; height: 100svh; overflow: clip; background: radial-gradient(circle at 50% 46%, color-mix(in oklab, var(--bg, var(--deep)), #fff var(--glow, 20%)), var(--bg, var(--deep)) 62%); }
+.caps { position: sticky; top: 0; z-index: 4; height: 100svh; margin-top: -100svh; color: var(--fg, #fff); pointer-events: none; }
+.scene .stage { position: absolute; left: var(--pad); top: 50%; width: 25vw; translate: 0 -50%; opacity: 0; visibility: hidden; }
+.scene .stage:nth-child(even) { left: auto; right: var(--pad); }
+.scene .stage .name { font-size: 9.6vw; }
+
+.scene .pick { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 100svh; }
+.scene .pick-in { position: relative; z-index: 4; grid-column: 2; justify-self: end; width: min(100%, 500px); }
+.glow { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .8s; background: radial-gradient(circle at 28% 48%, var(--g0), var(--g1) 34%, var(--g2) 85%); }
+.glow.on { opacity: 1; }
+.pick fieldset { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; min-width: 0; margin: 22px 0 20px; padding: 0; border: 0; }
+.pick fieldset button { padding: 6px 8px 15px; border: 0; border-radius: var(--radius); font: inherit; line-height: 1.45; color: inherit; cursor: pointer; background: color-mix(in srgb, var(--ink) 7%, transparent); transition: background .35s, color .35s; }
+.pick fieldset img { display: block; width: 92px; height: 92px; margin: auto; filter: drop-shadow(0 8px 7px #0004); transition: transform .7s cubic-bezier(.3, 1.5, .5, 1); }
+.pick fieldset b { display: block; font-size: 17px; font-weight: 600; }
+.pick fieldset span { font-size: 14px; }
+.pick fieldset button:hover { background: color-mix(in srgb, var(--ink) 15%, transparent); }
+.pick fieldset button:hover img { transform: rotate(-14deg); }
+.pick fieldset button[aria-pressed=true] { background: var(--ink); color: var(--on); }
+.pick fieldset button[aria-pressed=true] img { transform: translateY(-15px) rotate(24deg) scale(1.2); }
+.pick output { display: block; min-height: 3.4em; margin-bottom: 16px; }
+
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.scene .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 5% entry 65%; }
+		.scene .end > .wp-block-cover__image-background { animation: pan linear both; animation-timeline: view(); }
+		@keyframes rise { from { opacity: 0; transform: translateY(50px); } }
+		@keyframes pan { from { transform: translateY(-12%) scale(1.15); } to { transform: scale(1.02); } }
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fog { animation: none; }
+}
+
+@media (max-width: 760px) {
+	.hero > .wp-block-cover__image-background { object-position: 46% 0; }
+	.hero .wp-block-cover__inner-container { top: min(10vh, 100px); right: var(--pad); }
+	.hero h1 { font-size: 21vw; }
+	.hero p { margin-bottom: 14px; font-size: 16px; }
+
+	.story-in, .roasts { grid-template-columns: 1fr; }
+	.facts { justify-self: start; }
+	.scene .story-in { display: block; z-index: 2; padding-top: 9vh; }
+	.scene .facts { position: absolute; left: var(--pad); right: var(--pad); bottom: 9vh; display: flex; gap: 14px; width: auto; font-size: 14px; line-height: 1.5; }
+	.scene .facts li { flex: 1; }
+	.scene .facts li + li { margin: 0; padding: 0; border: 0; }
+	.scene .facts strong { font-size: 18px; }
+
+	.scene .stage, .scene .stage:nth-child(even) { left: var(--pad); right: var(--pad); top: auto; bottom: 10vh; width: auto; translate: none; }
+	.scene .stage .name { font-size: 21vw; line-height: 1.7; }
+
+	.tours { flex-direction: column; height: 125vw; }
+	.tours .wp-block-cover { padding: 16px 20px; }
+
+	.scene .pick { display: block; padding-top: 53vh; }
+	.glow { background: radial-gradient(circle at 50% 26%, var(--g0), var(--g1) 34%, var(--g2) 85%); }
+	.pick fieldset img { width: 74px; height: 74px; }
+
+	.std { grid-template-columns: 1fr; gap: 34px; }
+	.tags { grid-template-columns: 1fr; gap: 28px; }
+	.tag { padding: 34px 28px 28px; }
+}

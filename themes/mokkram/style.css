@@ -1,8 +1,90 @@
 /*
 Theme Name: Mok Kram
 Description: ธีมเว็บไซต์ตัวอย่างของไร่หมอกคราม
-Version: 0.1.0
+Version: 0.2.0
 Requires at least: 7.2
 Requires PHP: 8.4
 Text Domain: mokkram
 */
+
+/* ใช้ทุกหน้า: พื้นฐาน ส่วนหัว และท้ายเว็บ ส่วนสีและฟอนต์แก้ที่ theme.json */
+:root {
+	--deep: var(--wp--preset--color--deep);
+	--mist: var(--wp--preset--color--mist);
+	--pale: var(--wp--preset--color--pale);
+	--cherry: var(--wp--preset--color--cherry);
+	--leaf: var(--wp--preset--color--leaf);
+	--pad: var(--wp--custom--pad);
+	--radius: var(--wp--custom--radius);
+	--name: var(--wp--preset--font-family--name);
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+body { overflow-x: clip; }
+h1, h2, h3 { text-wrap: balance; }
+a { text-underline-offset: .3em; }
+:focus-visible { outline: 3px solid var(--cherry); outline-offset: 4px; }
+main:focus, main section:focus, .end:focus { outline: 0; }
+
+.is-style-name, .name { font-family: var(--name); font-weight: 700; line-height: 1.25; white-space: nowrap; }
+.wp-element-button { transition: background .25s, color .25s, transform .25s; }
+.wp-element-button:hover { transform: translateY(-2px); }
+
+/* ส่วนที่จัดช่องไฟเอง */
+:is(.hero, .story, .back, .visit, .pick, .std, .end) :where(h1, h2, h3, h4, p, ul, li) { margin: 0; padding: 0; }
+:is(.hero, .story, .back, .visit, .pick, .std, .end) :where(ul) { list-style: none; }
+
+/* ส่วนหัว */
+.site-head { position: relative; z-index: 6; display: flex; align-items: center; gap: 28px; padding: 24px var(--pad); font-size: 15px; }
+.site-head .wp-block-site-title { margin: 0; font: 700 26px/1.4 var(--name); }
+.site-head .wp-block-site-title a { text-decoration: none; }
+.site-head .wp-block-navigation { flex: 1; }
+.site-head .wp-block-navigation__container { gap: 28px; width: 100%; }
+.site-head .wp-block-navigation a:hover { text-decoration: underline; }
+.site-head .is-contact { margin-left: auto; }
+.home .site-head { position: absolute; inset: 0 0 auto; }
+.home .site-head .wp-block-site-title { display: none; }
+.admin-bar.home .site-head { top: var(--wp-admin--admin-bar--height, 0); }
+
+/* เมนูมือถือ */
+.site-head .wp-block-navigation__responsive-container-open { margin-left: auto; padding: 10px; margin-block: -10px; margin-right: -10px; }
+.site-head .is-menu-open.is-menu-open:not(.disable-default-overlay) { padding: 24px var(--pad); }
+.site-head .is-menu-open .wp-block-navigation__container { gap: 20px; }
+.site-head .is-menu-open .wp-block-navigation__responsive-container-content { align-items: flex-start; }
+.site-head .is-menu-open .wp-block-navigation-item { font-size: 27px; font-weight: 600; }
+.site-head .is-menu-open .is-contact { margin-left: 0; }
+.site-head .wp-block-navigation__responsive-container-close { padding: 10px; margin: -10px; }
+
+/* หน้าเนื้อหาทั่วไป */
+.prose { padding: 6vh var(--pad) 12vh; min-height: 60vh; }
+.prose .wp-block-post-date { font-size: 14px; }
+.prose .wp-block-post-template { list-style: none; margin: 0; padding: 0; }
+
+/* ท้ายเว็บ: ภูเขาลูกเดิมตอนค่ำ */
+.end.wp-block-cover { position: relative; z-index: 4; display: block; min-height: 0; overflow: clip; padding: 12vh var(--pad) 26px; color: #fff; background: var(--deep); }
+.home .end.wp-block-cover { padding-top: 44vh; }
+.end > .wp-block-cover__image-background { object-position: 40% 55%; filter: saturate(.55) brightness(.5); }
+.end > .wp-block-cover__background { opacity: 1 !important; background: linear-gradient(#1b2c5ecc, #1b2c5e8c 40%, #0c1531f2 88%) !important; }
+.end .wp-block-cover__inner-container { position: relative; z-index: 2; }
+.end-columns { display: grid; grid-template-columns: 1.5fr 1fr 1.1fr; gap: 5vw; align-items: start; }
+.end .name { font-size: 7.4vw; }
+.end .wp-block-buttons { margin-top: 18px; }
+.end .wp-element-button:hover { background: #fff; color: var(--deep); }
+.end-columns ul { margin-top: 12px; }
+.end-columns li + li { margin-top: 9px; }
+.end li a { text-decoration-color: #ffffff60; }
+.end .wp-block-latest-posts li { display: flex; flex-direction: column-reverse; align-items: flex-start; }
+.end .wp-block-latest-posts__post-date { color: var(--pale); font-size: 14px; }
+.end-fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 9vh; padding-top: 18px; border-top: 1px solid #ffffff38; font-size: 14px; }
+.end-fine summary { cursor: pointer; text-decoration: underline; text-underline-offset: .3em; text-decoration-color: #ffffff60; }
+.end-fine details p { margin-top: 8px; }
+
+@media (max-width: 760px) {
+	.home .site-head { padding-top: 18px; }
+	.end-columns { grid-template-columns: 1fr; gap: 34px; }
+	.end .name { font-size: 18vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, ::before, ::after { transition: none !important; }
+}
