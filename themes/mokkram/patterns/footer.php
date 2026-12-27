@@ -17,7 +17,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-buttons"><!-- wp:button {"metadata":{"bindings":{"url":{"source":"mokkram/contact","args":{"key":"line"}}}}} -->
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://line.me/"><?php esc_html_e( 'ทักทาง LINE', 'mokkram' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
@@ -29,15 +29,15 @@
 <!-- /wp:heading -->
 
 <!-- wp:list {"className":"contact-list"} -->
-<ul class="wp-block-list contact-list"><!-- wp:list-item -->
+<ul class="wp-block-list contact-list"><!-- wp:list-item {"metadata":{"bindings":{"content":{"source":"mokkram/contact","args":{"key":"phone"}}}}} -->
 <li><a href="tel:053000000"><?php esc_html_e( 'โทร 053-000-000', 'mokkram' ); ?></a></li>
 <!-- /wp:list-item -->
 
-<!-- wp:list-item -->
+<!-- wp:list-item {"metadata":{"bindings":{"content":{"source":"mokkram/contact","args":{"key":"facebook"}}}}} -->
 <li><a href="https://www.facebook.com/">Facebook</a></li>
 <!-- /wp:list-item -->
 
-<!-- wp:list-item -->
+<!-- wp:list-item {"metadata":{"bindings":{"content":{"source":"mokkram/contact","args":{"key":"email"}}}}} -->
 <li><a href="mailto:hello@example.com">hello@example.com</a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>

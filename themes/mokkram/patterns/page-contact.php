@@ -18,21 +18,21 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-buttons"><!-- wp:button {"metadata":{"bindings":{"url":{"source":"mokkram/contact","args":{"key":"line"}}}}} -->
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://line.me/"><?php esc_html_e( 'ทักทาง LINE', 'mokkram' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 
 <!-- wp:list {"className":"channels"} -->
-<ul class="wp-block-list channels"><!-- wp:list-item -->
+<ul class="wp-block-list channels"><!-- wp:list-item {"metadata":{"bindings":{"content":{"source":"mokkram/contact","args":{"key":"phone"}}}}} -->
 <li><strong><?php esc_html_e( 'โทร', 'mokkram' ); ?></strong><a href="tel:053000000">053-000-000</a></li>
 <!-- /wp:list-item -->
 
-<!-- wp:list-item -->
+<!-- wp:list-item {"metadata":{"bindings":{"content":{"source":"mokkram/contact","args":{"key":"email"}}}}} -->
 <li><strong><?php esc_html_e( 'อีเมล', 'mokkram' ); ?></strong><a href="mailto:hello@example.com">hello@example.com</a></li>
 <!-- /wp:list-item -->
 
-<!-- wp:list-item -->
+<!-- wp:list-item {"metadata":{"bindings":{"content":{"source":"mokkram/contact","args":{"key":"facebook"}}}}} -->
 <li><strong>Facebook</strong><a href="https://www.facebook.com/"><?php esc_html_e( 'หมอกคราม', 'mokkram' ); ?></a></li>
 <!-- /wp:list-item -->
 

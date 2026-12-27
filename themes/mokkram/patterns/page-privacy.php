@@ -47,6 +47,6 @@
 <h2 class="wp-block-heading"><?php esc_html_e( 'สิทธิของคุณ', 'mokkram' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph -->
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"mokkram/contact","args":{"key":"email"}}}}} -->
 <p><?php esc_html_e( 'คุณขอดู แก้ไข หรือลบข้อมูล และถอนความยินยอมเมื่อไรก็ได้ เขียนถึงเราที่', 'mokkram' ); ?> <a href="mailto:hello@example.com">hello@example.com</a></p>
 <!-- /wp:paragraph -->

@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/contact-form.php';
 require_once __DIR__ . '/seo.php';
+require_once __DIR__ . '/contact-channels.php';
 
 const MOKKRAM_PRODUCT      = 'mokkram_product';
 const MOKKRAM_PRODUCT_TYPE = 'mokkram_product_type';
