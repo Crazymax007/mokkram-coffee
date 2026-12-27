@@ -35,16 +35,24 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 :is(.hero, .story, .back, .visit, .pick, .std, .end) :where(ul) { list-style: none; }
 
 /* ส่วนหัว */
-.site-head { position: relative; z-index: 6; display: flex; align-items: center; gap: 28px; padding: 24px var(--pad); font-size: 15px; }
+.site-head { position: relative; z-index: 6; display: flex; align-items: center; gap: 28px; padding: 24px var(--pad); font-size: 17px; font-weight: 600; }
 .site-head .wp-block-site-title { margin: 0; font: 700 26px/1.4 var(--name); }
 .site-head .wp-block-site-title a { text-decoration: none; }
 .site-head .wp-block-navigation { flex: 1; }
-.site-head .wp-block-navigation__container { gap: 28px; width: 100%; }
+.site-head .wp-block-navigation__container { gap: clamp(16px, 2.4vw, 34px); width: 100%; }
 .site-head .wp-block-navigation a:hover { text-decoration: underline; }
 .site-head .is-contact { margin-left: auto; }
 .home .site-head { position: absolute; inset: 0 0 auto; }
 .home .site-head .wp-block-site-title { display: none; }
 .admin-bar.home .site-head { top: var(--wp-admin--admin-bar--height, 0); }
+
+@media (min-width: 600px) {
+	.site-head .is-contact a { padding: 6px 20px; border: 2px solid currentColor; border-radius: 99px; transition: background .25s, color .25s; }
+	.site-head .is-contact a:hover { color: #fff; background: var(--deep); border-color: var(--deep); text-decoration: none; }
+}
+@media (max-width: 760px) {
+	.site-head { gap: 16px; font-size: 15px; }
+}
 
 /* เมนูมือถือ */
 .site-head .wp-block-navigation__responsive-container-open { margin-left: auto; padding: 10px; margin-block: -10px; margin-right: -10px; }
