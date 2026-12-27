@@ -1,17 +1,9 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","className":"prose","layout":{"type":"constrained"}} -->
-<main class="wp-block-group prose">
-	<!-- wp:query {"query":{"inherit":true}} -->
-	<div class="wp-block-query">
-		<!-- wp:post-template -->
-		<!-- wp:post-title {"isLink":true} /-->
-		<!-- wp:post-date /-->
-		<!-- wp:post-content /-->
-		<!-- /wp:post-template -->
-	</div>
-	<!-- /wp:query -->
-</main>
+<!-- wp:group {"tagName":"main","className":"news"} -->
+<main class="wp-block-group news"><!-- wp:query-title {"type":"archive","showPrefix":false} /-->
+
+<!-- wp:pattern {"slug":"mokkram/news-list"} /--></main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

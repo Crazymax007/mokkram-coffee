@@ -1,0 +1,82 @@
+/* หน้าเกี่ยวกับเรา การผลิต ติดต่อ และข่าวสาร */
+
+.intro { padding: 7vh var(--pad) 6vh; }
+.intro h1, .contact h1 { font-size: clamp(32px, 4.4vw, 68px); line-height: 1.35; }
+.intro p { max-width: 34em; margin-top: 14px; font-size: 18px; }
+
+.wide-photo { margin: 0 var(--pad); }
+.wide-photo img { display: block; width: 100%; height: min(72vh, 760px); object-fit: cover; border-radius: var(--radius); }
+
+/* เกี่ยวกับเรา */
+.history { display: grid; grid-template-columns: 1fr 1.8fr; gap: 5vw; padding: 13vh var(--pad); }
+.years li { display: grid; grid-template-columns: 5.5em 1fr; gap: 20px; align-items: baseline; padding: 18px 0; border-top: 1px solid #14224a2e; }
+.years strong { font-size: 25px; font-weight: 600; line-height: 1.4; }
+.belief { display: grid; grid-template-columns: 1.4fr 1fr; gap: 6vw; align-items: start; padding: 14vh var(--pad); color: #fff; background: var(--deep); }
+.belief h2 { font-size: 19px; }
+.belief .vision { margin-top: 10px; font-size: clamp(28px, 3.6vw, 56px); font-weight: 600; line-height: 1.45; text-wrap: balance; }
+.mission { margin-top: 10px; }
+.mission li { padding: 14px 0; border-bottom: 1px solid #ffffff38; }
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; padding: 13vh var(--pad); }
+.people .wp-block-image { margin: 0; }
+.people img { display: block; width: 100%; height: min(78vh, 760px); object-fit: cover; border-radius: var(--radius); }
+.roles { margin: 18px 0 30px; }
+.roles li { padding: 13px 0; border-top: 1px solid #14224a2e; }
+.roles strong, .care-list strong { display: block; font-size: 19px; font-weight: 600; }
+:is(.people, .care, .contact) .wp-block-buttons { gap: 12px; }
+
+/* การผลิต: สีพื้นของแต่ละขั้นตรงกับช่วงย้อนเวลาในหน้าแรก */
+.step { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; min-height: min(86vh, 780px); }
+.step .wp-block-image { margin: 0; }
+.step img { display: block; width: 100%; height: 100%; min-height: min(86vh, 780px); object-fit: cover; }
+.step-text { align-self: center; padding: 8vh var(--pad); }
+.step:nth-of-type(odd) .step-text { order: -1; }
+.step .name { margin-left: -.04em; font-size: clamp(84px, 9.6vw, 168px); line-height: 1.6; }
+.step h2 + p { max-width: 30em; margin-top: 8px; }
+.step-facts { max-width: 30em; margin-top: 22px; }
+.step-facts li { display: grid; grid-template-columns: 6em 1fr; gap: 14px; padding: 11px 0; border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent); }
+.step-grow { color: #fff; background: var(--leaf); }
+.step-pick { background: #eef2f5; }
+.step-dry { background: var(--pale); }
+.step-roast { color: #fff; background: var(--deep); }
+.care { padding: 0 var(--pad) 14vh; }
+.care-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; margin: 22px 0 34px; }
+.care-list li { padding-top: 16px; border-top: 1px solid #14224a2e; }
+
+/* ติดต่อ */
+.contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 5vw; padding: 5vh var(--pad) 12vh; }
+.contact h1 + p { max-width: 28em; margin: 12px 0 22px; font-size: 18px; }
+.channels { margin: 30px 0 16px; }
+.channels li { display: grid; grid-template-columns: 8em 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid #14224a2e; }
+.channels strong { font-weight: 600; }
+.map { display: block; width: 100%; height: 100%; min-height: 460px; border: 0; border-radius: var(--radius); background: var(--pale); }
+
+/* ข่าวสาร */
+.news { padding: 5vh var(--pad) 12vh; min-height: 60vh; }
+.news > h1 { margin: 0 0 26px; font-size: clamp(30px, 3.6vw, 54px); }
+.news-list .wp-block-post-template { margin: 0; padding: 0; list-style: none; }
+.news-list .wp-block-post { position: relative; display: grid; grid-template-columns: 10em 1fr 220px; gap: 28px; align-items: start; padding: 28px 0; border-top: 1px solid #14224a2e; }
+.news-list .wp-block-post-date { font-size: 14px; line-height: 2.4; }
+.news-list h2 { margin: 0 0 4px; font-size: 25px; }
+.news-list h2 a { text-decoration: none; }
+.news-list h2 a::after { content: ""; position: absolute; inset: 0; }
+.news-list .wp-block-post:hover h2 a { text-decoration: underline; text-decoration-thickness: 2px; }
+.news-list p { max-width: 38em; margin: 0; }
+.news-list .wp-block-post-featured-image { margin: 0; }
+.news-list img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
+.prose .news-more { margin-top: 48px; }
+.prose .wp-block-buttons { gap: 12px; margin-top: 26px; }
+
+@media (max-width: 760px) {
+	.history, .belief, .people, .step, .contact, .care-list { grid-template-columns: 1fr; }
+	.history, .belief { gap: 30px; }
+	.wide-photo img { height: 62vw; }
+	.years li { grid-template-columns: 4.2em 1fr; }
+	.step, .step img { min-height: 0; }
+	.step img { height: 78vw; }
+	.step:nth-of-type(odd) .step-text { order: 0; }
+	.step-text { padding: 22px var(--pad) 9vh; }
+	.people img { height: 78vw; }
+	.map { height: 66vh; min-height: 0; }
+	.news-list .wp-block-post { grid-template-columns: 1fr; gap: 6px; }
+	.news-list .wp-block-post-featured-image { order: -1; margin-bottom: 8px; }
+}

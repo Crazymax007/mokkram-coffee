@@ -206,5 +206,14 @@
 			"title": "ท้ายเว็บ",
 			"area": "footer"
 		}
+	],
+	"customTemplates": [
+		{
+			"name": "page-wide",
+			"title": "หน้าเต็มกว้าง ไม่แสดงชื่อหน้า",
+			"postTypes": [
+				"page"
+			]
+		}
 	]
 }

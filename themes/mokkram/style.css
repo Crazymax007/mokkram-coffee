@@ -31,8 +31,8 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 .wp-element-button:hover { transform: translateY(-2px); }
 
 /* ส่วนที่จัดช่องไฟเอง */
-:is(.hero, .story, .back, .visit, .pick, .std, .end) :where(h1, h2, h3, h4, p, ul, li) { margin: 0; padding: 0; }
-:is(.hero, .story, .back, .visit, .pick, .std, .end) :where(ul) { list-style: none; }
+:is(.hero, .story, .back, .visit, .pick, .std, .end, .intro, .step, .history, .belief, .people, .care, .contact) :where(h1, h2, h3, h4, p, ul, li) { margin: 0; padding: 0; }
+:is(.hero, .story, .back, .visit, .pick, .std, .end, .intro, .step, .history, .belief, .people, .care, .contact) :where(ul) { list-style: none; }
 
 /* ส่วนหัว */
 .site-head { position: relative; z-index: 6; display: flex; align-items: center; gap: 28px; padding: 24px var(--pad); font-size: 17px; font-weight: 600; }
@@ -66,7 +66,8 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 /* หน้าเนื้อหาทั่วไป */
 .prose { padding: 6vh var(--pad) 12vh; min-height: 60vh; }
 .prose .wp-block-post-date { font-size: 14px; }
-.prose .wp-block-post-template { list-style: none; margin: 0; padding: 0; }
+.prose > :is(h1, .wp-block-post-title) { font-size: clamp(30px, 3.2vw, 48px); }
+.prose img { height: auto; border-radius: var(--radius); }
 
 /* ผลผลิตและบริการ: หน้ารวม */
 .catalog { padding: 5vh var(--pad) 12vh; }
@@ -111,6 +112,17 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 .product .wp-block-table td:first-child { width: 9em; font-weight: 600; }
 .product .wp-block-buttons { gap: 12px; margin-top: 28px; }
 
+/* มาตรฐาน: ป้ายผ้าเย็บแบบเดียวกับลายบนถุง */
+.std { position: relative; z-index: 4; overflow: clip; display: grid; grid-template-columns: 1fr 2.6fr; gap: 4vw; align-items: center; padding: 14vh var(--pad); background: var(--mist); }
+.std p { margin-top: 8px; }
+.tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.tag { position: relative; padding: 46px 26px 40px; color: #fff; background: var(--wp--preset--color--kram); rotate: -1.6deg; transition: rotate .5s, translate .5s; box-shadow: 0 14px 24px -14px #14224a80; }
+.tag:nth-child(3n + 2) { background: var(--leaf); rotate: 1.1deg; }
+.tag:nth-child(3n) { background: #466499; rotate: -.7deg; }
+.tag:hover { rotate: 0deg; translate: 0 -6px; }
+.tag::before { content: ""; position: absolute; inset: 9px; border: 2px dashed #ffffffa0; pointer-events: none; }
+.tag::after { content: ""; position: absolute; top: -13px; left: 50%; width: 46px; height: 26px; margin-left: -23px; background: var(--cherry); }
+
 /* ท้ายเว็บ: ภูเขาลูกเดิมตอนค่ำ */
 .end.wp-block-cover { position: relative; z-index: 4; display: block; min-height: 0; overflow: clip; padding: 12vh var(--pad) 26px; color: #fff; background: var(--deep); }
 .home .end.wp-block-cover { padding-top: 44vh; }
@@ -124,6 +136,7 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 .end-columns ul { margin-top: 12px; }
 .end-columns li + li { margin-top: 9px; }
 .end li a { text-decoration-color: #ffffff60; }
+.end-more { margin-top: 14px; }
 .end .wp-block-latest-posts li { display: flex; flex-direction: column-reverse; align-items: flex-start; }
 .end .wp-block-latest-posts__post-date { color: var(--pale); font-size: 14px; }
 .end-fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 9vh; padding-top: 18px; border-top: 1px solid #ffffff38; font-size: 14px; }
@@ -135,6 +148,9 @@ main:focus, main section:focus, .end:focus { outline: 0; }
 	.catalog-list .wp-block-post-template, .product { grid-template-columns: 1fr; }
 	.product > .wp-block-post-featured-image { position: static; }
 	.product > .wp-block-post-featured-image img { height: auto; aspect-ratio: 4 / 3; }
+	.std { grid-template-columns: 1fr; gap: 34px; }
+	.tags { grid-template-columns: 1fr; gap: 28px; }
+	.tag { padding: 34px 28px 28px; }
 	.end-columns { grid-template-columns: 1fr; gap: 34px; }
 	.end .name { font-size: 18vw; }
 }

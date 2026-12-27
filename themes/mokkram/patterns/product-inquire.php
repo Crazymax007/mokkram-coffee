@@ -7,7 +7,7 @@
 ?>
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#contact"><?php esc_html_e( 'สอบถามรายการนี้', 'mokkram' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( mokkram_page_url( 'contact' ) ); ?>"><?php esc_html_e( 'สอบถามรายการนี้', 'mokkram' ); ?></a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-outline"} -->

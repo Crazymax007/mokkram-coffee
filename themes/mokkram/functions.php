@@ -15,11 +15,17 @@ function mokkram_products_url(): string {
 	return get_post_type_archive_link( 'mokkram_product' ) ?: home_url( '/#coffee' );
 }
 
+// ลิงก์ไปหน้าตามชื่อในที่อยู่เว็บ ถ้าหน้านั้นถูกลบให้กลับหน้าแรก
+function mokkram_page_url( string $slug ): string {
+	$page = get_page_by_path( $slug );
+	return $page && 'publish' === $page->post_status ? get_permalink( $page ) : home_url( '/' );
+}
+
 add_action(
 	'after_setup_theme',
 	function () {
 		load_theme_textdomain( 'mokkram', get_theme_file_path( 'languages' ) );
-		add_editor_style( array( 'style.css', 'assets/css/home.css' ) );
+		add_editor_style( array( 'style.css', 'assets/css/home.css', 'assets/css/pages.css' ) );
 	}
 );
 
@@ -29,6 +35,7 @@ add_action(
 		wp_enqueue_style( 'mokkram', get_theme_file_uri( 'style.css' ), array(), mokkram_version( 'style.css' ) );
 
 		if ( ! is_front_page() ) {
+			wp_enqueue_style( 'mokkram-pages', get_theme_file_uri( 'assets/css/pages.css' ), array( 'mokkram' ), mokkram_version( 'assets/css/pages.css' ) );
 			return;
 		}
 
@@ -89,29 +96,60 @@ add_filter(
 	}
 );
 
-// เปิดใช้ธีมครั้งแรกแล้วมีหน้าแรกให้แก้ทันที ถ้าตั้งหน้าแรกไว้แล้วจะไม่ไปยุ่ง
-function mokkram_create_home_page(): void {
-	if ( 'page' === get_option( 'show_on_front' ) ) {
-		return;
-	}
-
-	$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'mokkram/home' );
-	if ( ! $pattern ) {
-		return;
-	}
-
-	$page_id = wp_insert_post(
-		array(
-			'post_type'    => 'page',
-			'post_status'  => 'publish',
-			'post_title'   => 'หน้าแรก',
-			'post_name'    => 'home',
-			'post_content' => wp_slash( $pattern['content'] ),
-		)
+// เปิดใช้ธีมครั้งแรกแล้วมีหน้าครบให้แก้ทันที หน้าที่มีอยู่แล้วจะไม่ไปยุ่ง
+function mokkram_create_pages(): void {
+	$titles = array(
+		'home'    => 'หน้าแรก',
+		'about'   => 'เกี่ยวกับเรา',
+		'process' => 'การผลิต',
+		'contact' => 'ติดต่อเรา',
+		'news'    => 'ข่าวจากไร่',
 	);
-	if ( $page_id ) {
-		update_option( 'page_on_front', $page_id );
+	if ( 'page' === get_option( 'show_on_front' ) ) {
+		unset( $titles['home'] );
+	}
+
+	// สร้างหน้าว่างให้ครบก่อน แล้วค่อยใส่เนื้อหา ลิงก์ระหว่างหน้าจะได้ถูกต้อง
+	$ids = array();
+	foreach ( $titles as $slug => $title ) {
+		if ( get_page_by_path( $slug ) ) {
+			continue;
+		}
+		$ids[ $slug ] = wp_insert_post(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+				'post_title'  => $title,
+				'post_name'   => $slug,
+			)
+		);
+	}
+
+	// เนื้อหามาจากไฟล์ธีมเอง จึงข้ามตัวกรอง ไม่งั้นแผนที่จะถูกตัดทิ้งถ้าไม่มีผู้ดูแลล็อกอินอยู่
+	kses_remove_filters();
+	$patterns = WP_Block_Patterns_Registry::get_instance();
+	foreach ( array_filter( $ids ) as $slug => $id ) {
+		$pattern = $patterns->get_registered( 'home' === $slug ? 'mokkram/home' : "mokkram/page-$slug" );
+		if ( ! $pattern ) {
+			continue;
+		}
+		wp_update_post(
+			array(
+				'ID'            => $id,
+				'post_content'  => wp_slash( $pattern['content'] ),
+				'page_template' => 'home' === $slug ? '' : 'page-wide',
+			)
+		);
+	}
+
+	kses_init();
+
+	if ( ! empty( $ids['home'] ) ) {
+		update_option( 'page_on_front', $ids['home'] );
 		update_option( 'show_on_front', 'page' );
 	}
+	if ( ! empty( $ids['news'] ) && ! get_option( 'page_for_posts' ) ) {
+		update_option( 'page_for_posts', $ids['news'] );
+	}
 }
-add_action( 'after_switch_theme', 'mokkram_create_home_page' );
+add_action( 'after_switch_theme', 'mokkram_create_pages' );

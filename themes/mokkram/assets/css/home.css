@@ -52,17 +52,6 @@
 .pick .wp-block-buttons { gap: 10px; }
 .b2b { margin-top: 28px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
 
-/* มาตรฐาน: ป้ายผ้าเย็บแบบเดียวกับลายบนถุง */
-.std { z-index: 4; overflow: clip; display: grid; grid-template-columns: 1fr 2.6fr; gap: 4vw; align-items: center; padding: 14vh var(--pad); background: var(--mist); }
-.std p { margin-top: 8px; }
-.tags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.tag { position: relative; padding: 46px 26px 40px; color: #fff; background: var(--wp--preset--color--kram); rotate: -1.6deg; transition: rotate .5s, translate .5s; box-shadow: 0 14px 24px -14px #14224a80; }
-.tag:nth-child(3n + 2) { background: var(--leaf); rotate: 1.1deg; }
-.tag:nth-child(3n) { background: #466499; rotate: -.7deg; }
-.tag:hover { rotate: 0deg; translate: 0 -6px; }
-.tag::before { content: ""; position: absolute; inset: 9px; border: 2px dashed #ffffffa0; pointer-events: none; }
-.tag::after { content: ""; position: absolute; top: -13px; left: 50%; width: 46px; height: 26px; margin-left: -23px; background: var(--cherry); }
-
 /* ---------- ฉาก 3 มิติ ---------- */
 .scene-canvas { position: fixed; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
 .veil { position: fixed; inset: 0; z-index: 8; opacity: 0; pointer-events: none; background: var(--fog) center / cover, linear-gradient(#c3d2e2, #a9bdd4); }
@@ -139,8 +128,4 @@
 	.scene .pick { display: block; padding-top: 53vh; }
 	.glow { background: radial-gradient(circle at 50% 26%, var(--g0), var(--g1) 34%, var(--g2) 85%); }
 	.pick fieldset img { width: 74px; height: 74px; }
-
-	.std { grid-template-columns: 1fr; gap: 34px; }
-	.tags { grid-template-columns: 1fr; gap: 28px; }
-	.tag { padding: 34px 28px 28px; }
 }
