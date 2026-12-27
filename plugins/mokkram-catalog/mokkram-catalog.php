@@ -11,6 +11,7 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/contact-form.php';
+require_once __DIR__ . '/seo.php';
 
 const MOKKRAM_PRODUCT      = 'mokkram_product';
 const MOKKRAM_PRODUCT_TYPE = 'mokkram_product_type';
@@ -81,8 +82,14 @@ function mokkram_catalog_activate(): void {
 	mokkram_catalog_register();
 
 	if ( ! get_terms( array( 'taxonomy' => MOKKRAM_PRODUCT_TYPE, 'hide_empty' => false, 'fields' => 'ids' ) ) ) {
-		foreach ( array( 'roasted' => 'เมล็ดคั่ว', 'green' => 'สารกาแฟ', 'tour' => 'ทัวร์ไร่', 'workshop' => 'เวิร์กช็อป' ) as $slug => $name ) {
-			wp_insert_term( $name, MOKKRAM_PRODUCT_TYPE, array( 'slug' => $slug ) );
+		$types = array(
+			'roasted'  => array( 'เมล็ดคั่ว', 'เมล็ดกาแฟอาราบิก้าคั่วอ่อน กลาง และเข้ม จากแปลงของไร่บนดอยเชียงราย คั่วเป็นชุดเล็ก' ),
+			'green'    => array( 'สารกาแฟ', 'สารกาแฟอาราบิก้าจากเชียงรายสำหรับโรงคั่วและคู่ค้า มีทั้งแบบล้างและแบบตากทั้งผล' ),
+			'tour'     => array( 'ทัวร์ไร่', 'เดินชมแปลงกาแฟ ลานตาก และโรงคั่วบนดอยเชียงราย พร้อมคนที่ทำงานอยู่ที่ไร่' ),
+			'workshop' => array( 'เวิร์กช็อป', 'เวิร์กช็อปคั่วและชิมกาแฟที่ไร่บนดอยเชียงราย ไม่ต้องมีพื้นฐาน' ),
+		);
+		foreach ( $types as $slug => list( $name, $description ) ) {
+			wp_insert_term( $name, MOKKRAM_PRODUCT_TYPE, array( 'slug' => $slug, 'description' => $description ) );
 		}
 	}
 	flush_rewrite_rules();

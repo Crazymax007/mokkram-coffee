@@ -158,6 +158,35 @@ add_filter(
 	}
 );
 
+// ชื่อและคำอธิบายของหน้าหลักบน Google ใส่ให้ตอนสร้างหน้า แก้ทีหลังได้ในช่อง Yoast SEO ของแต่ละหน้า
+// ชื่อที่เว้นว่างไว้จะใช้ชื่อหน้าตามปกติ
+function mokkram_set_page_seo( int $id, string $slug ): void {
+	$texts = array(
+		'home'    => array( __( 'ไร่หมอกคราม กาแฟอาราบิก้าจากดอยเชียงราย', 'mokkram' ), __( 'กาแฟอาราบิก้าจากดอยในเชียงราย ที่ 24 ครอบครัวปลูก เก็บ และคั่วด้วยกัน ซื้อเมล็ดคั่วและสารกาแฟ หรือขึ้นมาเดินชมไร่', 'mokkram' ) ),
+		'about'   => array( '', __( 'เพื่อนบ้าน 24 ครอบครัวบนดอยเดียวกัน ตกลงกันว่าจะเก็บ ตาก และคั่วกาแฟด้วยกัน อ่านประวัติ วิสัยทัศน์ และรู้จักคนที่ทำงานในไร่หมอกคราม', 'mokkram' ) ),
+		'process' => array( __( 'ขั้นตอนการผลิตกาแฟ จากต้นถึงถุง', 'mokkram' ) . ' %%sep%% %%sitename%%', __( 'กาแฟหมอกครามปลูกใต้ร่มไม้ เก็บด้วยมือ ตากบนแคร่ และคั่วทีละชุดเล็ก ดูทุกขั้นตอนและวิธีดูแลดิน น้ำ และป่า', 'mokkram' ) ),
+		'contact' => array( '', __( 'ติดต่อไร่หมอกคราม อ.แม่สรวย จ.เชียงราย เรื่องซื้อกาแฟ ขอตัวอย่างสารกาแฟ หรือนัดเข้าชมไร่ ทาง LINE โทรศัพท์ อีเมล หรือฟอร์ม', 'mokkram' ) ),
+		'news'    => array( '', __( 'ข่าวจากไร่หมอกคราม ฤดูเก็บเกี่ยว กาแฟชุดใหม่ และรอบเปิดให้เข้าชมไร่บนดอยเชียงราย', 'mokkram' ) ),
+		'privacy' => array( '', __( 'เว็บไร่หมอกครามเก็บข้อมูลอะไรจากฟอร์มติดต่อ ใช้ทำอะไร เก็บไว้นานแค่ไหน และขอลบได้อย่างไร', 'mokkram' ) ),
+	);
+	list( $title, $description ) = $texts[ $slug ];
+	// add_post_meta แบบ unique ไม่ทับข้อความที่แก้ไว้แล้ว
+	if ( $title ) {
+		add_post_meta( $id, '_yoast_wpseo_title', $title, true );
+	}
+	add_post_meta( $id, '_yoast_wpseo_metadesc', $description, true );
+}
+
+// หน้าที่ไม่มีรูปของตัวเอง ใช้ภาพดอยเป็นภาพตอนแชร์ลิงก์ (Yoast SEO)
+add_action(
+	'wpseo_add_opengraph_additional_images',
+	function ( $images ) {
+		if ( ! $images->has_images() ) {
+			$images->add_image( get_theme_file_uri( 'assets/images/ridge.jpg' ) );
+		}
+	}
+);
+
 // เปิดใช้ธีมครั้งแรกแล้วมีหน้าครบให้แก้ทันที หน้าที่มีอยู่แล้วจะไม่ไปยุ่ง
 function mokkram_create_pages(): void {
 	$titles = array(
@@ -192,6 +221,7 @@ function mokkram_create_pages(): void {
 	kses_remove_filters();
 	$patterns = WP_Block_Patterns_Registry::get_instance();
 	foreach ( array_filter( $ids ) as $slug => $id ) {
+		mokkram_set_page_seo( $id, $slug );
 		$pattern = $patterns->get_registered( 'home' === $slug ? 'mokkram/home' : "mokkram/page-$slug" );
 		if ( ! $pattern ) {
 			continue;

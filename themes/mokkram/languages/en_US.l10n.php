@@ -196,5 +196,13 @@ return array(
 		'เว็บใช้คุกกี้จำภาษาที่คุณเลือก หน้าติดต่อมีแผนที่จาก Google ซึ่ง Google อาจเก็บข้อมูลการใช้งานตามนโยบายของเขา ปุ่ม LINE และ Facebook จะพาไปยังเว็บนั้นเมื่อคุณกด' => 'A cookie remembers your language. The contact page has a Google map, and Google may collect usage data under its own policy. The LINE and Facebook buttons take you to those sites when you press them.',
 		'สิทธิของคุณ' => 'Your rights',
 		'คุณขอดู แก้ไข หรือลบข้อมูล และถอนความยินยอมเมื่อไรก็ได้ เขียนถึงเราที่' => 'You can ask to see, correct or delete your details, or withdraw consent, at any time. Write to us at',
+		'ไร่หมอกคราม กาแฟอาราบิก้าจากดอยเชียงราย' => 'Mok Kram, arabica coffee from the hills of Chiang Rai',
+		'กาแฟอาราบิก้าจากดอยในเชียงราย ที่ 24 ครอบครัวปลูก เก็บ และคั่วด้วยกัน ซื้อเมล็ดคั่วและสารกาแฟ หรือขึ้นมาเดินชมไร่' => 'Arabica coffee grown, picked and roasted together by 24 families in the hills of Chiang Rai. Buy roasted or green coffee, or come and visit the farm.',
+		'เพื่อนบ้าน 24 ครอบครัวบนดอยเดียวกัน ตกลงกันว่าจะเก็บ ตาก และคั่วกาแฟด้วยกัน อ่านประวัติ วิสัยทัศน์ และรู้จักคนที่ทำงานในไร่หมอกคราม' => 'How 24 neighbouring families came to pick, dry and roast their coffee together. Read our history, what we believe in, and who works on the farm.',
+		'ขั้นตอนการผลิตกาแฟ จากต้นถึงถุง' => 'How we make our coffee, from tree to bag',
+		'กาแฟหมอกครามปลูกใต้ร่มไม้ เก็บด้วยมือ ตากบนแคร่ และคั่วทีละชุดเล็ก ดูทุกขั้นตอนและวิธีดูแลดิน น้ำ และป่า' => 'Grown under shade trees, picked by hand, dried on raised beds and roasted in small batches. See each step and how we care for soil, water and forest.',
+		'ติดต่อไร่หมอกคราม อ.แม่สรวย จ.เชียงราย เรื่องซื้อกาแฟ ขอตัวอย่างสารกาแฟ หรือนัดเข้าชมไร่ ทาง LINE โทรศัพท์ อีเมล หรือฟอร์ม' => 'Contact Mok Kram in Mae Suai, Chiang Rai, to buy coffee, ask for a green coffee sample or book a farm visit. By LINE, phone, email or form.',
+		'ข่าวจากไร่หมอกคราม ฤดูเก็บเกี่ยว กาแฟชุดใหม่ และรอบเปิดให้เข้าชมไร่บนดอยเชียงราย' => 'News from the Mok Kram farm in Chiang Rai: the harvest, new coffee and when we are open to visitors.',
+		'เว็บไร่หมอกครามเก็บข้อมูลอะไรจากฟอร์มติดต่อ ใช้ทำอะไร เก็บไว้นานแค่ไหน และขอลบได้อย่างไร' => 'What the Mok Kram website collects from the contact form, why, how long it is kept, and how to ask for it to be deleted.',
 	),
 );
